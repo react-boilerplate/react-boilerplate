@@ -15,13 +15,13 @@ You can find the main repo for the library
 ## Usage
 
 ```JS
-import { useInjectSaga, useInjectReducer, SagaInjectionModes } from 'redux-injectors';
+import { useInjectSaga, useInjectReducer, DAEMON } from 'utils/injectors';
 import saga from './saga';
 import reducer from './reducer';
 
 export default function NewContainer(props) {
   useInjectReducer({ key: 'newContainer', reducer })
-  useInjectSaga({ key: 'newContainer', saga, mode: SagaInjectionModes.DAEMON });
+  useInjectSaga({ key: 'newContainer', saga, mode: DAEMON });
 
   // ...
 }

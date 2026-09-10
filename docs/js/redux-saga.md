@@ -49,12 +49,12 @@ export default function* rootSaga() {
 Then, in your `index.js`, use [`useInjectSaga`](https://github.com/react-boilerplate/redux-injectors/blob/master/docs/api.md#useinjectsaga) from `redux-injectors` to inject the root saga:
 
 ```JS
-import { useInjectSaga, SagaInjectionModes } from 'redux-injectors';
+import { useInjectSaga, DAEMON } from 'utils/injectors';
 import saga from './saga';
 
 export default function NewContainer(props) {
   // `mode` is an optional argument, default value is `DAEMON`
-  useInjectSaga({ key: 'newContainer', saga, mode: SagaInjectionModes.DAEMON });
+  useInjectSaga({ key: 'newContainer', saga, mode: DAEMON });
 
   // ...
 }

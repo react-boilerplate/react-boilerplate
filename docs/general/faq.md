@@ -97,7 +97,7 @@ To fix it on your local browser, just do the following. (Suited when you're test
 
 #### Full in-depth explanation
 
-Read more at https://github.com/NekR/offline-plugin/blob/master/docs/updates.md
+Read more at https://developer.chrome.com/docs/workbox/service-worker-lifecycle
 
 ## Local webfonts not working for development
 

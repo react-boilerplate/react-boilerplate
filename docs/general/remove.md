@@ -3,7 +3,7 @@
 **Careful** about removing this, as there is no real downside to having your
 application available when the users network connection isn't perfect.
 
-To remove offline capability, delete the `offline-plugin` from the
+To remove offline capability, delete the `GenerateSW` plugin (`workbox-webpack-plugin`) from the
 [`package.json`](../../package.json), remove the import of the plugin in
 [`app.js`](../../app/app.js) and remove the plugin from the
 [`webpack.prod.babel.js`](../../internals/webpack/webpack.prod.babel.js).

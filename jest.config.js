@@ -29,6 +29,7 @@ module.exports = {
     'node_modules/(?!(react-intl|@formatjs|intl-messageformat)/)',
   ],
   testRegex: 'tests/.*\\.test\\.js$',
+  testPathIgnorePatterns: ['/node_modules/', '/.v5-migration-backup/'],
   snapshotSerializers: [],
   watchPlugins: [
     'jest-watch-typeahead/filename',

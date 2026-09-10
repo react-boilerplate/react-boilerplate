@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`<App /> should render and match the snapshot 1`] = `
+exports[`<App /> should render the lazily loaded home page and match the snapshot 1`] = `
 <div
   class="App__AppWrapper-sc-13edzow-0 hkoFa-d"
 >
@@ -34,46 +34,52 @@ exports[`<App /> should render and match the snapshot 1`] = `
       </a>
     </div>
   </div>
-  <div
-    class="Wrapper-sc-12uw37d-0 dnMpvb"
-  >
-    <div
-      class="Circle__CirclePrimitive-sc-ww56dy-0 chNmsw"
-    />
-    <div
-      class="Circle__CirclePrimitive-sc-ww56dy-0 jfqddU"
-    />
-    <div
-      class="Circle__CirclePrimitive-sc-ww56dy-0 uXaWF"
-    />
-    <div
-      class="Circle__CirclePrimitive-sc-ww56dy-0 glNdYy"
-    />
-    <div
-      class="Circle__CirclePrimitive-sc-ww56dy-0 cXGXmk"
-    />
-    <div
-      class="Circle__CirclePrimitive-sc-ww56dy-0 hsVpDz"
-    />
-    <div
-      class="Circle__CirclePrimitive-sc-ww56dy-0 iVEbLS"
-    />
-    <div
-      class="Circle__CirclePrimitive-sc-ww56dy-0 dotiYc"
-    />
-    <div
-      class="Circle__CirclePrimitive-sc-ww56dy-0 iHhNZ"
-    />
-    <div
-      class="Circle__CirclePrimitive-sc-ww56dy-0 hujWqS"
-    />
-    <div
-      class="Circle__CirclePrimitive-sc-ww56dy-0 eVJHPM"
-    />
-    <div
-      class="Circle__CirclePrimitive-sc-ww56dy-0 iFVnvv"
-    />
-  </div>
+  <article>
+    <div>
+      <section
+        class="Section-sc-1eulrsm-0 CenteredSection-sc-6zy0wx-0 bQaudz iZCwig"
+      >
+        <h2
+          class="H2-sc-egphza-0 hTHTvN"
+        >
+          Start your next react project in seconds
+        </h2>
+        <p>
+          A highly scalable, offline-first foundation with the best DX and a focus on performance and best practices
+        </p>
+      </section>
+      <section
+        class="Section-sc-1eulrsm-0 bQaudz"
+      >
+        <h2
+          class="H2-sc-egphza-0 hTHTvN"
+        >
+          Try me!
+        </h2>
+        <form
+          class="Form-sc-dmhz4x-0 jIbQPj"
+        >
+          <label
+            for="username"
+          >
+            Show Github repositories by
+            <span
+              class="AtPrefix-sc-1suuq8o-0 crNkTL"
+            >
+              @
+            </span>
+            <input
+              class="Input-sc-19rkjmi-0 bJVuZg"
+              id="username"
+              placeholder="mxstbr"
+              type="text"
+              value=""
+            />
+          </label>
+        </form>
+      </section>
+    </div>
+  </article>
   <footer
     class="Wrapper-sc-wcfdfo-0 ktcQrD"
   >

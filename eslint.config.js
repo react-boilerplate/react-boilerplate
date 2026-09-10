@@ -15,10 +15,15 @@ const prettierOptions = JSON.parse(
 
 module.exports = [
   {
+    // Disable directives become unused once `npm run clean` swaps the example app for the templates
+    linterOptions: { reportUnusedDisableDirectives: 'off' },
+  },
+  {
     ignores: [
       'build/**',
       'coverage/**',
       'node_modules/**',
+      '.v5-migration-backup/**',
       'stats.json',
       'internals/scripts/**',
       'internals/generators/**/*.hbs',

@@ -65,11 +65,11 @@ visible page for the best performance.
 ## Industry-standard routing
 
 It's natural to want to add pages (e.g. `/about`) to your application, and
-routing makes this possible. Thanks to [react-router] with [connected-react-router],
+routing makes this possible. Thanks to [react-router] with [redux-first-history],
 that's as easy as pie and the url is auto-synced to your application state!
 
 [react-router]: https://github.com/ReactTraining/react-router
-[connected-react-router]: https://github.com/supasate/connected-react-router
+[redux-first-history]: https://github.com/salvoravida/redux-first-history
 
 ## Static code analysis
 
@@ -89,7 +89,7 @@ ServiceWorker and a fallback to AppCache, so this feature even works on older
 browsers!
 
 > All your files are included automatically. No manual intervention needed
-> thanks to Webpack's [`offline-plugin`](https://github.com/NekR/offline-plugin)
+> thanks to [Workbox](https://developer.chrome.com/docs/workbox) (`workbox-webpack-plugin`)
 
 ### Add To Homescreen
 
