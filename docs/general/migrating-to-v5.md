@@ -28,7 +28,6 @@ All three converge on the same v5 target, so the same script handles them.
 ```bash
 # from the react-boilerplate v5 checkout
 node internals/migration/migrate-to-v5.mjs /absolute/path/to/your-app            # standard app
-node internals/migration/migrate-to-v5.mjs /absolute/path/to/your-app --mui      # app that uses Material-UI v4
 node internals/migration/migrate-to-v5.mjs /absolute/path/to/your-app --dry-run  # report only, change nothing
 ```
 
@@ -45,13 +44,14 @@ What it does, in order:
    `appveyor.yml`, the old `app/utils/{injectReducer,injectSaga,reducerInjectors,sagaInjectors,checkStore,constants}.js`.
 4. **package.json**: sets `engines`, `browserslist`, `scripts`, `lint-staged`; removes `husky`,
    `pre-commit`, `resolutions`; pins every boilerplate dependency to the v5 version; removes the
-   packages v5 dropped; leaves your own dependencies untouched (and lists them so you can
-   `npm outdated` them yourself). With `--mui` it swaps `@material-ui/*` for `@mui/*` + Emotion.
+   packages v5 dropped. Then **your own dependencies** go through the modernizer described in the
+   next section (successor packages, newest compatible version, re-added Sass/Less rules).
 5. **Codemods** over `app/**/*.{js,jsx}` (idempotent; each prints how many files it touched) —
    see the table below. Anything it cannot rewrite safely is printed as a **WARN** with `file:line`.
-6. `npm install`, then `prettier --write` and `eslint --fix` over `app/`.
-7. With `--mui`: runs `npx @mui/codemod@latest v5.0.0/preset-safe app` and prints the follow-up
-   codemods for v6 → v9.
+6. `npm install`. If npm reports a peer conflict (ERESOLVE) the script backs off only the package npm
+   names to the newest version that fits, and retries (up to three times, never `--legacy-peer-deps`).
+   Then `prettier --write` and `eslint --fix` over `app/`, and any codemod a replaced package ships
+   (for example MUI's `v5.0.0/preset-safe`).
 
 Then run the verification commands at the end of this page and work through the WARN list.
 
@@ -94,9 +94,46 @@ Then run the verification commands at the end of this page and work through the 
 - Custom webpack loaders/plugins in `internals/webpack/*` → port them to the new configs.
 - Snapshot tests: Jest 30 changed the snapshot format and `FormattedMessage` no longer wraps text in a `<span>`. Run `npx jest -u` once and review the diff.
 
+## Your own dependencies
+
+Apps built on the boilerplate usually carry dozens of packages that were pinned years ago because
+the old Node/React versions could not take anything newer. `internals/migration/upgrade-deps.mjs`
+handles those generically; the migration script runs it, and you can run it alone on any project:
+
+```bash
+node internals/migration/upgrade-deps.mjs /absolute/path/to/your-app            # rewrite package.json
+node internals/migration/upgrade-deps.mjs /absolute/path/to/your-app --dry-run  # report only
+```
+
+For every package that is not part of the boilerplate it:
+
+1. **Swaps dead or renamed packages for their successor** using the `REPLACEMENTS` table in the
+   script: `@material-ui/*` → `@mui/*` + Emotion, `react-router-redux` → `redux-first-history`,
+   `react-loadable` → `React.lazy`, `react-query` → `@tanstack/react-query`, `react-table` →
+   `@tanstack/react-table`, `react-apollo`/`apollo-boost` → `@apollo/client`, `node-sass` → `sass`,
+   `enzyme` → Testing Library, `recompose` → hooks, `extract-text-webpack-plugin` →
+   `mini-css-extract-plugin`, and so on. Add your own entries to the table; each entry may carry a
+   note and a codemod command that runs after `npm install`.
+2. **Resolves the newest stable version that fits the new stack.** It reads the package's
+   `peerDependencies`, `peerDependenciesMeta` and `engines.node` from the registry and checks them
+   against the versions actually in your `package.json` (React 19, react-dom, redux, styled-components,
+   webpack, jest …) and against Node 24. If `latest` does not fit it walks down the published versions
+   and picks the highest one that does, and tells you what blocked `latest`. It runs two passes so that
+   packages whose acceptable range depends on a sibling being upgraded in the same run (Font Awesome
+   core + react-fontawesome, Emotion + MUI) land on the right pair.
+3. **Re-adds webpack rules** for `.scss`, `.less` or `.styl` when the matching loader is present,
+   since `internals/webpack/` is replaced by the v5 configs.
+4. **Reports** every upgrade, every major-version jump with a link to the project's releases page,
+   every deprecation notice from the registry, and anything it could not resolve (kept at the old
+   version so you can decide).
+
+What it cannot do: rewrite your code for a library's new API. Read the release notes it links for
+each major jump; the common ones (react-select 3 → 5, react-datepicker 2 → 9, react-toastify 5 → 11,
+axios 0.x → 1.x, Font Awesome 5 → 7) each have a short upgrade guide.
+
 ## Material-UI v4 → MUI v9
 
-`@material-ui/core` (v4) has not been maintained since 2021. With `--mui` the script:
+`@material-ui/core` (v4) has not been maintained since 2021. When it is present the script:
 
 1. Removes `@material-ui/core`, `@material-ui/icons`, `@material-ui/lab`, `@material-ui/styles`.
 2. Adds `@mui/material`, `@emotion/react`, `@emotion/styled` (plus `@mui/icons-material` / `@mui/lab`

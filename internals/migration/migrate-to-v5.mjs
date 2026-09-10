@@ -2,7 +2,7 @@
 /**
  * Migrate an app generated from react-boilerplate v3.x / v4.0.0 / dev to v5.
  *
- *   node internals/migration/migrate-to-v5.mjs /abs/path/to/app [--mui] [--dry-run] [--allow-dirty] [--skip-install]
+ *   node internals/migration/migrate-to-v5.mjs /abs/path/to/app [--dry-run] [--allow-dirty] [--skip-install]
  *
  * Run it from a react-boilerplate v5 checkout (with node_modules installed):
  * the new toolchain is copied from here into the target app.
@@ -13,17 +13,24 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync, execFileSync } from 'node:child_process';
 import { styleText } from 'node:util';
+import {
+  upgradeDependencies,
+  resolveCompatible,
+  addLoaderRules,
+  conflictingPackage,
+  printReport,
+} from './upgrade-deps.mjs';
 
 const BOILERPLATE = path.resolve(import.meta.dirname, '..', '..');
 const args = process.argv.slice(2);
 const flags = new Set(args.filter(a => a.startsWith('--')));
 const targetArg = args.find(a => !a.startsWith('--'));
 const DRY = flags.has('--dry-run');
-const MUI = flags.has('--mui');
+// --mui is accepted for backwards compatibility; Material-UI is now detected automatically
 
 if (!targetArg) {
   console.error(
-    'Usage: node internals/migration/migrate-to-v5.mjs <target-app> [--mui] [--dry-run] [--allow-dirty] [--skip-install]',
+    'Usage: node internals/migration/migrate-to-v5.mjs <target-app> [--dry-run] [--allow-dirty] [--skip-install]',
   );
   process.exit(1);
 }
@@ -274,49 +281,24 @@ for (const section of ['dependencies', 'devDependencies']) {
     targetPkg[section][name] = version;
   }
 }
-const custom = Object.keys(allDeps).filter(
-  n =>
-    !v5Pkg.dependencies[n] && !v5Pkg.devDependencies[n] && !REMOVED.includes(n),
-);
-if (MUI) {
-  const muiMap = {
-    '@material-ui/core': '@mui/material',
-    '@material-ui/icons': '@mui/icons-material',
-    '@material-ui/lab': '@mui/lab',
-    '@material-ui/styles': null,
-    '@material-ui/pickers': null,
-  };
-  const toAdd = new Set(['@mui/material', '@emotion/react', '@emotion/styled']);
-  for (const [old, next] of Object.entries(muiMap)) {
-    if (targetPkg.dependencies[old] || targetPkg.devDependencies[old]) {
-      delete targetPkg.dependencies[old];
-      delete targetPkg.devDependencies[old];
-      removed.push(old);
-      if (next) toAdd.add(next);
-      if (old === '@material-ui/styles') {
-        warn(
-          'package.json',
-          1,
-          '@material-ui/styles (makeStyles/withStyles) has no React 19 equivalent: rewrite with styled()/sx',
-        );
-      }
-      if (old === '@material-ui/pickers') {
-        warn(
-          'package.json',
-          1,
-          '@material-ui/pickers moved to @mui/x-date-pickers: install and migrate manually',
-        );
-      }
-    }
-  }
-  for (const name of toAdd) {
-    const version = execSync(`npm view ${name} version`).toString().trim();
-    targetPkg.dependencies[name] = version;
-    const i = custom.indexOf(name);
-    if (i >= 0) custom.splice(i, 1);
-  }
-  ok(`Material-UI → MUI: ${[...toAdd].join(', ')}`);
-}
+// Everything that is not a boilerplate dependency: swap dead packages for their
+// successors and resolve the newest version that fits React 19 / Node 24.
+const pinned = { ...v5Pkg.dependencies, ...v5Pkg.devDependencies };
+const nodeVersion = process.versions.node;
+info('resolving your own dependencies against the new stack (npm registry)…');
+const depReport = upgradeDependencies(targetPkg, {
+  pinned,
+  nodeVersion,
+  log: m => process.stderr.write(`${styleText('gray', m)}\n`),
+});
+removed.push(...depReport.removed);
+depReport.unresolved.forEach(u => warn('package.json', 1, u));
+depReport.notes.forEach(n => warn('package.json', 1, n));
+if (!DRY)
+  addLoaderRules(
+    t('internals/webpack/webpack.base.babel.js'),
+    depReport.loaders,
+  );
 targetPkg.engines = v5Pkg.engines;
 targetPkg.browserslist = v5Pkg.browserslist;
 // scripts that referenced files v5 no longer ships
@@ -342,11 +324,7 @@ write(t('package.json'), `${JSON.stringify(targetPkg, null, 2)}\n`);
 ok(
   `package.json: pinned ${Object.keys(v5Pkg.dependencies).length + Object.keys(v5Pkg.devDependencies).length} packages, removed ${removed.length}`,
 );
-if (custom.length) {
-  info(
-    `your own dependencies were left untouched, check them with \`npm outdated\`: ${custom.join(', ')}`,
-  );
-}
+printReport(depReport, log);
 
 /* ------------------------------------------------------------------ */
 /* 5. Codemods                                                         */
@@ -818,7 +796,50 @@ if (!DRY) {
 if (!DRY && !flags.has('--skip-install')) {
   info('npm install (this takes a while)…');
   fs.rmSync(t('node_modules'), { recursive: true, force: true });
-  execSync('npm install', { cwd: TARGET, stdio: 'inherit' });
+  // On a peer conflict, back off only the package npm complains about to the
+  // newest version that fits, then retry (never --legacy-peer-deps).
+  const backedOff = new Set();
+  for (let attempt = 1; attempt <= 4; attempt += 1) {
+    try {
+      execSync('npm install', {
+        cwd: TARGET,
+        stdio: ['ignore', 'inherit', 'pipe'],
+      });
+      break;
+    } catch (e) {
+      const stderr = e.stderr ? e.stderr.toString() : '';
+      const culprit = conflictingPackage(stderr);
+      const stack = { ...targetPkg.dependencies, ...targetPkg.devDependencies };
+      if (
+        !culprit ||
+        backedOff.has(culprit) ||
+        !stack[culprit] ||
+        attempt === 4
+      ) {
+        process.stderr.write(stderr);
+        fail('npm install failed; see the ERESOLVE output above');
+      }
+      backedOff.add(culprit);
+      const r = resolveCompatible(culprit, stack, nodeVersion, 60);
+      if (!r.version) {
+        process.stderr.write(stderr);
+        fail(
+          `npm install failed on ${culprit} and no published version fits the stack`,
+        );
+      }
+      const section = targetPkg.dependencies[culprit]
+        ? 'dependencies'
+        : 'devDependencies';
+      warn(
+        'package.json',
+        1,
+        `${culprit} backed off to ${r.version} to satisfy peer dependencies`,
+      );
+      targetPkg[section][culprit] = r.version;
+      write(t('package.json'), `${JSON.stringify(targetPkg, null, 2)}\n`);
+      info(`retrying npm install with ${culprit}@${r.version}…`);
+    }
+  }
   execFileSync(
     t('node_modules/.bin/prettier'),
     ['--write', 'app', '--log-level', 'warn'],
@@ -836,19 +857,12 @@ if (!DRY && !flags.has('--skip-install')) {
       'eslint --fix reported remaining problems; run `npm run lint`',
     );
   }
-  if (MUI) {
-    info('running MUI codemod v5.0.0/preset-safe…');
+  for (const cmd of depReport.codemods) {
+    info(`running ${cmd}…`);
     try {
-      execSync('npx --yes @mui/codemod@latest v5.0.0/preset-safe app', {
-        cwd: TARGET,
-        stdio: 'inherit',
-      });
+      execSync(cmd, { cwd: TARGET, stdio: 'inherit' });
     } catch {
-      warn(
-        'app/',
-        1,
-        '@mui/codemod v5.0.0/preset-safe failed; run it manually',
-      );
+      warn('app/', 1, `codemod failed, run it manually: ${cmd}`);
     }
   }
 }
@@ -861,7 +875,7 @@ if (!warnings.length) ok('none detected');
 warnings.forEach(({ file, line, msg }) =>
   log(styleText('yellow', ` WARN ${file}:${line}  ${msg}`)),
 );
-if (MUI) {
+if (depReport.replaced.some(r => r.startsWith('@material-ui/'))) {
   log(styleText('bold', '\nMUI: continue with the later majors, in order'));
   log(
     '  npx @mui/codemod@latest --help        # list transforms available for your installed version',
