@@ -12,7 +12,7 @@ module.exports = function addProdMiddlewares(app, options) {
   app.use(compression());
   app.use(publicPath, express.static(outputPath));
 
-  app.get('*', (req, res) =>
+  app.get('/{*splat}', (req, res) =>
     res.sendFile(path.resolve(outputPath, 'index.html')),
   );
 };

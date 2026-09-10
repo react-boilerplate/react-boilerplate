@@ -4,8 +4,8 @@ const { exec } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const readline = require('readline');
-const compareVersions = require('compare-versions');
-const chalk = require('chalk');
+const { compareVersions } = require('compare-versions');
+const { styleText } = require('node:util');
 
 const animateProgress = require('./helpers/progress');
 const addCheckMark = require('./helpers/checkmark');
@@ -184,7 +184,7 @@ function reportError(error) {
 
   if (error) {
     process.stdout.write('\n\n');
-    addXMark(() => process.stderr.write(chalk.red(` ${error}\n`)));
+    addXMark(() => process.stderr.write(styleText('red', ` ${error}\n`)));
     process.exit(1);
   }
 }
@@ -194,7 +194,7 @@ function reportError(error) {
  */
 function endProcess() {
   clearInterval(interval);
-  process.stdout.write(chalk.blue('\n\nDone!\n'));
+  process.stdout.write(styleText('blue', '\n\nDone!\n'));
   process.exit(0);
 }
 
