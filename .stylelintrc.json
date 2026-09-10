@@ -1,0 +1,9 @@
+{
+  "customSyntax": "postcss-styled-syntax",
+  "extends": ["stylelint-config-recommended"],
+  "rules": {
+    "no-empty-source": null,
+    "block-no-empty": null,
+    "no-descending-specificity": null
+  }
+}

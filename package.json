@@ -39,7 +39,6 @@
     "test:clean": "rimraf ./coverage",
     "test": "cross-env NODE_ENV=test jest --coverage",
     "test:watch": "cross-env NODE_ENV=test jest --watchAll",
-    "coveralls": "cat ./coverage/lcov.info | coveralls",
     "prettify": "prettier --write",
     "prepare": "husky"
   },
@@ -102,7 +101,6 @@
     "circular-dependency-plugin": "5.2.2",
     "compare-versions": "6.1.1",
     "compression-webpack-plugin": "12.0.0",
-    "coveralls": "3.1.1",
     "css-loader": "7.1.5",
     "eslint": "9.39.5",
     "eslint-config-prettier": "10.1.8",
@@ -137,7 +135,6 @@
     "webpack-cli": "7.2.3",
     "webpack-dev-middleware": "8.3.0",
     "webpack-hot-middleware": "2.26.1",
-    "webpack-pwa-manifest": "4.3.0",
     "whatwg-fetch": "3.6.20",
     "workbox-webpack-plugin": "7.4.1"
   }

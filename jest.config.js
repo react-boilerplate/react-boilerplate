@@ -1,4 +1,5 @@
 module.exports = {
+  testEnvironment: 'jsdom',
   collectCoverageFrom: [
     'app/**/*.{js,jsx}',
     '!app/**/*.test.{js,jsx}',
@@ -21,10 +22,8 @@ module.exports = {
     '.*\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
       '<rootDir>/internals/mocks/image.js',
   },
-  setupFilesAfterEnv: [
-    '<rootDir>/internals/testing/test-bundler.js',
-    '@testing-library/jest-dom/extend-expect',
-  ],
+  setupFiles: ['<rootDir>/internals/testing/test-bundler.js'],
+  setupFilesAfterEnv: ['@testing-library/jest-dom'],
   testRegex: 'tests/.*\\.test\\.js$',
   snapshotSerializers: [],
   watchPlugins: [
