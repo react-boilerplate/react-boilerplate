@@ -1,52 +1,42 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`<HomePage /> should render and match the snapshot 1`] = `
 <article>
   <div>
     <section
-      class="Section-sc-1eulrsm-0 CenteredSection-sc-6zy0wx-0 imGCbL"
+      class="Section-sc-1eulrsm-0 CenteredSection-sc-6zy0wx-0 bQaudz iZCwig"
     >
       <h2
-        class="H2-egphza-0 HsCXl"
+        class="H2-sc-egphza-0 hTHTvN"
       >
-        <span>
-          Start your next react project in seconds
-        </span>
+        Start your next react project in seconds
       </h2>
       <p>
-        <span>
-          A highly scalable, offline-first foundation with the best DX and a focus on performance and best practices
-        </span>
+        A highly scalable, offline-first foundation with the best DX and a focus on performance and best practices
       </p>
     </section>
     <section
-      class="Section-sc-1eulrsm-0 eTEsZl"
+      class="Section-sc-1eulrsm-0 bQaudz"
     >
       <h2
-        class="H2-egphza-0 HsCXl"
+        class="H2-sc-egphza-0 hTHTvN"
       >
-        <span>
-          Try me!
-        </span>
+        Try me!
       </h2>
       <form
-        class="Form-dmhz4x-0 ZClLh"
+        class="Form-sc-dmhz4x-0 jIbQPj"
       >
         <label
           for="username"
         >
-          <span>
-            Show Github repositories by
-          </span>
+          Show Github repositories by
           <span
-            class="AtPrefix-sc-1suuq8o-0 fvrDQr"
+            class="AtPrefix-sc-1suuq8o-0 crNkTL"
           >
-            <span>
-              @
-            </span>
+            @
           </span>
           <input
-            class="Input-sc-19rkjmi-0 gyJaEd"
+            class="Input-sc-19rkjmi-0 bJVuZg"
             id="username"
             placeholder="mxstbr"
             type="text"

@@ -12,6 +12,7 @@ import { useSelector } from 'react-redux';
 import { createSelector } from 'reselect';
 import { IntlProvider } from 'react-intl';
 
+import { DEFAULT_LOCALE } from '../../locales';
 import { makeSelectLocale } from './selectors';
 
 const stateSelector = createSelector(makeSelectLocale(), locale => ({
@@ -21,7 +22,11 @@ const stateSelector = createSelector(makeSelectLocale(), locale => ({
 export default function LanguageProvider(props) {
   const { locale } = useSelector(stateSelector);
   return (
-    <IntlProvider locale={locale} messages={props.messages[locale]}>
+    <IntlProvider
+      locale={locale}
+      defaultLocale={DEFAULT_LOCALE}
+      messages={props.messages[locale]}
+    >
       {React.Children.only(props.children)}
     </IntlProvider>
   );

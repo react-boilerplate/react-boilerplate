@@ -21,6 +21,7 @@ module.exports = require('./webpack.base.babel')({
     minimize: true,
     minimizer: [
       new TerserPlugin({
+        extractComments: false,
         terserOptions: {
           compress: {
             comparisons: false,

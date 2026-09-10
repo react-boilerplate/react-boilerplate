@@ -1,34 +1,115 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`<App /> should render and match the snapshot 1`] = `
-<ForwardRef(App__AppWrapper)>
-  <Helmet
-    defaultTitle="React Boilerplate"
-    defer={true}
-    encodeSpecialCharacters={true}
-    titleTemplate="%s - React Boilerplate"
+<div
+  class="App__AppWrapper-sc-13edzow-0 hkoFa-d"
+>
+  <div>
+    <a
+      class="A-sc-br8h0y-0 A-sc-p44m4v-0 nCqeQ pbVTO"
+      href="https://www.reactboilerplate.com/"
+    >
+      <img
+        alt="react-boilerplate - Logo"
+        class="Img-sc-9pa8on-0 eyURhp"
+        src="IMAGE_MOCK"
+      />
+    </a>
+    <div
+      class="NavBar-sc-3b48xb-0 fKjCVu"
+    >
+      <a
+        class="HeaderLink-sc-1mtyaiv-0 jwTynV"
+        data-discover="true"
+        href="/"
+      >
+        Home
+      </a>
+      <a
+        class="HeaderLink-sc-1mtyaiv-0 jwTynV"
+        data-discover="true"
+        href="/features"
+      >
+        Features
+      </a>
+    </div>
+  </div>
+  <div
+    class="Wrapper-sc-12uw37d-0 dnMpvb"
   >
-    <meta
-      content="A React Boilerplate application"
-      name="description"
+    <div
+      class="Circle__CirclePrimitive-sc-ww56dy-0 chNmsw"
     />
-  </Helmet>
-  <Header />
-  <Switch>
-    <Route
-      component={[Function]}
-      exact={true}
-      path="/"
+    <div
+      class="Circle__CirclePrimitive-sc-ww56dy-0 jfqddU"
     />
-    <Route
-      component={[Function]}
-      path="/features"
+    <div
+      class="Circle__CirclePrimitive-sc-ww56dy-0 uXaWF"
     />
-    <Route
-      component={[Function]}
+    <div
+      class="Circle__CirclePrimitive-sc-ww56dy-0 glNdYy"
     />
-  </Switch>
-  <Footer />
-  <GlobalStyleComponent />
-</ForwardRef(App__AppWrapper)>
+    <div
+      class="Circle__CirclePrimitive-sc-ww56dy-0 cXGXmk"
+    />
+    <div
+      class="Circle__CirclePrimitive-sc-ww56dy-0 hsVpDz"
+    />
+    <div
+      class="Circle__CirclePrimitive-sc-ww56dy-0 iVEbLS"
+    />
+    <div
+      class="Circle__CirclePrimitive-sc-ww56dy-0 dotiYc"
+    />
+    <div
+      class="Circle__CirclePrimitive-sc-ww56dy-0 iHhNZ"
+    />
+    <div
+      class="Circle__CirclePrimitive-sc-ww56dy-0 hujWqS"
+    />
+    <div
+      class="Circle__CirclePrimitive-sc-ww56dy-0 eVJHPM"
+    />
+    <div
+      class="Circle__CirclePrimitive-sc-ww56dy-0 iFVnvv"
+    />
+  </div>
+  <footer
+    class="Wrapper-sc-wcfdfo-0 ktcQrD"
+  >
+    <section>
+      This project is licensed under the MIT license.
+    </section>
+    <section>
+      <div
+        class="Wrapper-sc-xnjoq9-0 kIhhLM"
+      >
+        <select
+          class="Select-sc-1sm01tk-0 PzQQz"
+        >
+          <option
+            value="en"
+          >
+            en
+          </option>
+          <option
+            value="de"
+          >
+            de
+          </option>
+        </select>
+      </div>
+    </section>
+    <section>
+      Made with love by 
+      <a
+        class="A-sc-br8h0y-0 nCqeQ"
+        href="https://twitter.com/mxstbr"
+      >
+        Max Stoiber
+      </a>
+      .
+    </section>
+  </footer>
+</div>
 `;

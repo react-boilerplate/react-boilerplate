@@ -1,8 +1,8 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`<Toggle /> should contain default text 1`] = `
 <select
-  class="Select-sc-1sm01tk-0 wIjFa"
+  class="Select-sc-1sm01tk-0 PzQQz"
 >
   <option
     value="en"

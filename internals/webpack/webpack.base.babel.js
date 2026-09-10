@@ -49,6 +49,7 @@ module.exports = options => ({
         // Inline images smaller than 10 kB, emit the rest as files.
         // To optimise images add image-minimizer-webpack-plugin + sharp.
         test: /\.(svg|jpg|jpeg|png|gif|webp|avif)$/,
+        exclude: /icon-\d+x\d+\.png$/,
         type: 'asset',
         parser: {
           dataUrlCondition: {
@@ -67,7 +68,7 @@ module.exports = options => ({
       },
       {
         // Files that must keep their name at the root of the build
-        test: /favicon\.ico$/,
+        test: /(favicon\.ico|icon-\d+x\d+\.png)$/,
         type: 'asset/resource',
         generator: { filename: '[name][ext]' },
       },

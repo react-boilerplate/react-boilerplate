@@ -2,7 +2,6 @@
  * Testing our Button component
  */
 
-import React from 'react';
 import { fireEvent, render } from '@testing-library/react';
 
 import Button from '../index';

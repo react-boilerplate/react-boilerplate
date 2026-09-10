@@ -4,7 +4,6 @@
  * Lists the name and the issue count of a repository
  */
 
-import React from 'react';
 import PropTypes from 'prop-types';
 import { useSelector } from 'react-redux';
 import { createStructuredSelector } from 'reselect';

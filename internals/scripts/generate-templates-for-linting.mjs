@@ -1,30 +1,21 @@
-/**
- * This script is for internal `react-boilerplate`'s usage.
- * It will run all generators in order to be able to lint them and detect
- * critical errors. Every generated component's name starts with 'RbGenerated'
- * and any modified file is backed up by a file with the same name but with the
- * 'rbgen' extension so it can be easily excluded from the test coverage reports.
- */
+import fs from 'fs';
+import path from 'path';
+import { styleText } from 'node:util';
+import nodePlop from 'node-plop';
+import { rimraf } from 'rimraf';
+import shell from 'shelljs';
+import { createRequire } from 'node:module';
 
-const chalk = require('chalk');
-const fs = require('fs');
-const nodePlop = require('node-plop');
-const path = require('path');
-const rimraf = require('rimraf');
-const shell = require('shelljs');
-
+const require = createRequire(import.meta.url);
 const addCheckmark = require('./helpers/checkmark');
 const addXmark = require('./helpers/xmark');
-
-/**
- * Every generated component/container is preceded by this
- * @type {string}
- */
 const { BACKUPFILE_EXTENSION } = require('../generators/index');
+
+const __dirname = import.meta.dirname;
 
 process.chdir(path.join(__dirname, '../generators'));
 
-const plop = nodePlop('./index.js');
+const plop = await nodePlop('./index.js');
 const componentGen = plop.getGenerator('component');
 const containerGen = plop.getGenerator('container');
 const languageGen = plop.getGenerator('language');
@@ -67,7 +58,7 @@ function handleResult({ changes, failures }) {
  */
 function feedbackToUser(info) {
   return result => {
-    console.info(chalk.blue(info));
+    console.info(styleText('blue', info));
     return result;
   };
 }
@@ -79,7 +70,7 @@ function feedbackToUser(info) {
  */
 function reportSuccess(message) {
   return result => {
-    addCheckmark(() => console.log(chalk.green(` ${message}`)));
+    addCheckmark(() => console.log(styleText('green', ` ${message}`)));
     return result;
   };
 }
@@ -91,7 +82,7 @@ function reportSuccess(message) {
  */
 function reportErrors(reason) {
   // TODO Replace with our own helpers/log that is guaranteed to be blocking?
-  addXmark(() => console.error(chalk.red(` ${reason}`)));
+  addXmark(() => console.error(styleText('red', ` ${reason}`)));
   process.exit(1);
 }
 
@@ -144,16 +135,9 @@ function runLintingOnFile(filePath) {
  * @returns {Promise<any>}
  */
 function removeDir(relativePath) {
-  return new Promise((resolve, reject) => {
-    try {
-      rimraf(path.join(__dirname, '/../../app/', relativePath), err => {
-        if (err) throw err;
-      });
-      resolve(relativePath);
-    } catch (err) {
-      reject(err);
-    }
-  });
+  return rimraf(path.join(__dirname, '/../../app/', relativePath)).then(
+    () => relativePath,
+  );
 }
 
 /**

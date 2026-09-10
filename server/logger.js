@@ -35,10 +35,12 @@ const logger = {
     console.log(`
 ${styleText('bold', 'Access URLs:')}${divider}
 Localhost: ${styleText('magenta', `http://${host}:${port}`)}
-      LAN: ${styleText('magenta', `http://${lanAddress()}:${port}`) +
+      LAN: ${
+        styleText('magenta', `http://${lanAddress()}:${port}`) +
         (tunnelStarted
           ? `\n    Proxy: ${styleText('magenta', tunnelStarted)}`
-          : '')}${divider}
+          : '')
+      }${divider}
 ${styleText('blue', `Press ${styleText('italic', 'CTRL-C')} to stop`)}
     `);
   },

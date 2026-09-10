@@ -5,13 +5,13 @@
  *
  */
 
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { FormattedMessage } from 'react-intl';
 import { createStructuredSelector } from 'reselect';
 import { useSelector, useDispatch } from 'react-redux';
 
-import { useInjectReducer, useInjectSaga } from 'redux-injectors';
+import { useInjectReducer, useInjectSaga } from 'utils/injectors';
 import {
   makeSelectRepos,
   makeSelectLoading,
@@ -58,6 +58,7 @@ export default function HomePage() {
   useEffect(() => {
     // When initial state username is not null, submit the form to load repos
     if (username && username.trim().length > 0) onSubmitForm();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const reposListProps = {

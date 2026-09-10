@@ -2,7 +2,6 @@
  * Test the repo list item
  */
 
-import React from 'react';
 import { getByText, render } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { Provider } from 'react-redux';

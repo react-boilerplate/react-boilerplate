@@ -9,7 +9,7 @@ export const scope = 'app.containers.HomePage';
 
 export default defineMessages({
   header: {
-    id: `${scope}.header`,
+    id: 'app.containers.HomePage.header',
     defaultMessage: 'This is the HomePage container!',
   },
 });

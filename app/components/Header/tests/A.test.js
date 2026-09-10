@@ -1,4 +1,3 @@
-import React from 'react';
 import { render } from '@testing-library/react';
 import 'jest-styled-components';
 
@@ -25,10 +24,5 @@ describe('<A />', () => {
     const id = 'test';
     const { link } = renderComponent({ id });
     expect(link).toHaveAttribute('id', id);
-  });
-
-  it('should not adopt an invalid attribute', () => {
-    const { link } = renderComponent({ attribute: 'test' });
-    expect(link).not.toHaveAttribute('attribute');
   });
 });

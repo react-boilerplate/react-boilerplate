@@ -1,35 +1,33 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`<Header /> should render a div 1`] = `
 <div>
   <a
-    class="A-br8h0y-0 A-p44m4v-0 cYguYL"
+    class="A-sc-br8h0y-0 A-sc-p44m4v-0 nCqeQ pbVTO"
     href="https://www.reactboilerplate.com/"
   >
     <img
       alt="react-boilerplate - Logo"
-      class="Img-sc-9pa8on-0 eepIiv"
+      class="Img-sc-9pa8on-0 eyURhp"
       src="IMAGE_MOCK"
     />
   </a>
   <div
-    class="NavBar___default-sc-3b48xb-0 VAzAd"
+    class="NavBar-sc-3b48xb-0 fKjCVu"
   >
     <a
-      class="HeaderLink___default-sc-1mtyaiv-0 ljfKqy"
+      class="HeaderLink-sc-1mtyaiv-0 jwTynV"
+      data-discover="true"
       href="/"
     >
-      <span>
-        Home
-      </span>
+      Home
     </a>
     <a
-      class="HeaderLink___default-sc-1mtyaiv-0 ljfKqy"
+      class="HeaderLink-sc-1mtyaiv-0 jwTynV"
+      data-discover="true"
       href="/features"
     >
-      <span>
-        Features
-      </span>
+      Features
     </a>
   </div>
 </div>

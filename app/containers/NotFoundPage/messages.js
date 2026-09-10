@@ -11,7 +11,7 @@ export const scope = 'boilerplate.containers.NotFoundPage';
 
 export default defineMessages({
   header: {
-    id: `${scope}.header`,
+    id: 'boilerplate.containers.NotFoundPage.header',
     defaultMessage: 'This is the NotFoundPage container!',
   },
 });

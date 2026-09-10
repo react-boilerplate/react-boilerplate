@@ -1,4 +1,4 @@
-import React from 'react';
+/* eslint-disable no-import-assign, import/namespace */
 import { Provider } from 'react-redux';
 import { render, fireEvent } from '@testing-library/react';
 

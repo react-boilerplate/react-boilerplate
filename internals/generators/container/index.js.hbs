@@ -23,13 +23,13 @@ import { createStructuredSelector } from 'reselect';
 
 {{#if wantActionsAndReducer}}
   {{#if wantSaga}}
-import { useInjectReducer, useInjectSaga } from 'redux-injectors';
+import { useInjectReducer, useInjectSaga } from 'utils/injectors';
   {{else}}
-import { useInjectReducer } from 'redux-injectors';
+import { useInjectReducer } from 'utils/injectors';
   {{/if}}
 {{else}}
   {{#if wantSaga}}
-import { useInjectSaga } from 'redux-injectors';
+import { useInjectSaga } from 'utils/injectors';
   {{/if}}
 {{/if}}
 {{#if wantActionsAndReducer}}

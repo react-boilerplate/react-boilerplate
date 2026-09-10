@@ -1,11 +1,11 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`getRepos Saga should call the repoLoadingError action if the response errors 1`] = `
-Object {
+{
   "@@redux-saga/IO": true,
   "combinator": false,
-  "payload": Object {
-    "args": Array [],
+  "payload": {
+    "args": [],
     "selector": [Function],
   },
   "type": "SELECT",
@@ -13,11 +13,11 @@ Object {
 `;
 
 exports[`getRepos Saga should call the repoLoadingError action if the response errors 2`] = `
-Object {
+{
   "@@redux-saga/IO": true,
   "combinator": false,
-  "payload": Object {
-    "args": Array [
+  "payload": {
+    "args": [
       "https://api.github.com/users/mxstbr/repos?type=all&sort=updated",
     ],
     "context": null,
@@ -28,11 +28,11 @@ Object {
 `;
 
 exports[`getRepos Saga should dispatch the reposLoaded action if it requests the data successfully 1`] = `
-Object {
+{
   "@@redux-saga/IO": true,
   "combinator": false,
-  "payload": Object {
-    "args": Array [],
+  "payload": {
+    "args": [],
     "selector": [Function],
   },
   "type": "SELECT",
@@ -40,11 +40,11 @@ Object {
 `;
 
 exports[`getRepos Saga should dispatch the reposLoaded action if it requests the data successfully 2`] = `
-Object {
+{
   "@@redux-saga/IO": true,
   "combinator": false,
-  "payload": Object {
-    "args": Array [
+  "payload": {
+    "args": [
       "https://api.github.com/users/mxstbr/repos?type=all&sort=updated",
     ],
     "context": null,

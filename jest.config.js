@@ -24,6 +24,10 @@ module.exports = {
   },
   setupFiles: ['<rootDir>/internals/testing/test-bundler.js'],
   setupFilesAfterEnv: ['@testing-library/jest-dom'],
+  // ESM-only packages that must be compiled by babel-jest
+  transformIgnorePatterns: [
+    'node_modules/(?!(react-intl|@formatjs|intl-messageformat)/)',
+  ],
   testRegex: 'tests/.*\\.test\\.js$',
   snapshotSerializers: [],
   watchPlugins: [

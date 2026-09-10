@@ -93,6 +93,7 @@ module.exports = [
       'no-use-before-define': 0,
       'prefer-template': 2,
       'react/destructuring-assignment': 0,
+      'react/display-name': 0,
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
       'react/jsx-closing-tag-location': 0,
@@ -114,7 +115,11 @@ module.exports = [
     },
   },
   {
-    files: ['internals/**/*.js', 'server/**/*.js', '*.config.js'],
+    files: [
+      'internals/{scripts,generators,webpack,mocks,testing}/**/*.js',
+      'server/**/*.js',
+      '*.config.js',
+    ],
     languageOptions: { sourceType: 'commonjs' },
   },
   prettierRecommended,

@@ -1,11 +1,11 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`<LocaleToggle /> should match the snapshot 1`] = `
 <div
-  class="Wrapper-xnjoq9-0 dNmQIR"
+  class="Wrapper-sc-xnjoq9-0 kIhhLM"
 >
   <select
-    class="Select-sc-1sm01tk-0 wIjFa"
+    class="Select-sc-1sm01tk-0 PzQQz"
   >
     <option
       value="en"
