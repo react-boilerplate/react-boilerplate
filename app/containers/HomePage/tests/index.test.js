@@ -1,4 +1,3 @@
-/* eslint-disable no-import-assign, import/namespace */
 /**
  * Test the HomePage
  */
@@ -14,6 +13,12 @@ import HomePage from '../index';
 import { initialState } from '../reducer';
 import { changeUsername } from '../actions';
 
+// loadRepos is mocked so that we can spy on it but also so that it doesn't trigger a network request
+vi.mock('containers/App/actions', async importOriginal => ({
+  ...(await importOriginal()),
+  loadRepos: vi.fn(),
+}));
+
 const renderHomePage = store =>
   render(
     <Provider store={store}>
@@ -28,14 +33,9 @@ const renderHomePage = store =>
 describe('<HomePage />', () => {
   let store;
 
-  beforeAll(() => {
-    // loadRepos is mocked so that we can spy on it but also so that it doesn't trigger a network request
-    appActions.loadRepos = jest.fn(() => ({ type: '' }));
-  });
-
   beforeEach(() => {
     store = configureStore({});
-    appActions.loadRepos.mockClear();
+    appActions.loadRepos.mockImplementation(() => ({ type: '' }));
   });
 
   it('should render and match the snapshot', () => {

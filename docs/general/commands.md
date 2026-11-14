@@ -99,7 +99,7 @@ npm test
 Tests your application with the unit tests specified in the `**/tests/*.js` files
 throughout the application.  
 All the `test` commands allow an optional `-- [string]` argument to filter
-the tests run by Jest. Useful if you need to run a specific test only.
+the tests run by Vitest. Useful if you need to run a specific test only.
 
 ```Shell
 # Run only the Button component tests

@@ -8,14 +8,6 @@
 <br />
 
 <div align="center">
-  <!-- Dependency Status -->
-  <a href="https://david-dm.org/react-boilerplate/react-boilerplate">
-    <img src="https://david-dm.org/react-boilerplate/react-boilerplate.svg" alt="Dependency Status" />
-  </a>
-  <!-- devDependency Status -->
-  <a href="https://david-dm.org/react-boilerplate/react-boilerplate#info=devDependencies">
-    <img src="https://david-dm.org/react-boilerplate/react-boilerplate/dev-status.svg" alt="devDependency Status" />
-  </a>
   <!-- Build Status -->
   <a href="https://github.com/react-boilerplate/react-boilerplate/actions/workflows/ci.yml">
     <img src="https://github.com/react-boilerplate/react-boilerplate/actions/workflows/ci.yml/badge.svg" alt="Build Status" />
@@ -100,7 +92,7 @@ There’s also a <a href="https://vimeo.com/168648012">fantastic video</a> on ho
 
 ## Quick start
 
-1.  Make sure that you have Node.js v24 (current LTS) and npm v11 or above installed (`nvm install 24`).
+1.  Make sure that you have Node.js v24.15 or above (current LTS) and npm v11 or above installed (`nvm install 24 && nvm alias default 24`).
 2.  Clone this repo using `git clone --depth=1 https://github.com/react-boilerplate/react-boilerplate.git <YOUR_PROJECT_NAME>`
 3.  Move to the appropriate directory: `cd <YOUR_PROJECT_NAME>`.<br />
 4.  Run `npm run setup` in order to install dependencies and clean the git repo.<br />

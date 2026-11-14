@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`getRepos Saga should call the repoLoadingError action if the response errors 1`] = `
+exports[`getRepos Saga > should call the repoLoadingError action if the response errors 1`] = `
 {
   "@@redux-saga/IO": true,
   "combinator": false,
@@ -12,7 +12,7 @@ exports[`getRepos Saga should call the repoLoadingError action if the response e
 }
 `;
 
-exports[`getRepos Saga should call the repoLoadingError action if the response errors 2`] = `
+exports[`getRepos Saga > should call the repoLoadingError action if the response errors 2`] = `
 {
   "@@redux-saga/IO": true,
   "combinator": false,
@@ -27,7 +27,7 @@ exports[`getRepos Saga should call the repoLoadingError action if the response e
 }
 `;
 
-exports[`getRepos Saga should dispatch the reposLoaded action if it requests the data successfully 1`] = `
+exports[`getRepos Saga > should dispatch the reposLoaded action if it requests the data successfully 1`] = `
 {
   "@@redux-saga/IO": true,
   "combinator": false,
@@ -39,7 +39,7 @@ exports[`getRepos Saga should dispatch the reposLoaded action if it requests the
 }
 `;
 
-exports[`getRepos Saga should dispatch the reposLoaded action if it requests the data successfully 2`] = `
+exports[`getRepos Saga > should dispatch the reposLoaded action if it requests the data successfully 2`] = `
 {
   "@@redux-saga/IO": true,
   "combinator": false,

@@ -1,32 +1,145 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<App /> should render the lazily loaded home page and match the snapshot 1`] = `
+exports[`<App /> > should render the lazily loaded home page and match the snapshot 1`] = `
+.c1 {
+  color: #41addd;
+}
+
+.c1:hover {
+  color: #6cc0e5;
+}
+
+.c2 {
+  padding: 2em 0;
+}
+
+.c3 {
+  width: 100%;
+  margin: 0 auto;
+  display: block;
+}
+
+.c4 {
+  text-align: center;
+}
+
+.c5 {
+  display: inline-flex;
+  padding: 0.25em 2em;
+  margin: 1em;
+  text-decoration: none;
+  border-radius: 4px;
+  -webkit-font-smoothing: antialiased;
+  -webkit-touch-callout: none;
+  user-select: none;
+  cursor: pointer;
+  outline: 0;
+  font-family: 'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-weight: bold;
+  font-size: 16px;
+  border: 2px solid #41addd;
+  color: #41addd;
+}
+
+.c5:active {
+  background: #41addd;
+  color: #fff;
+}
+
+.c14 {
+  line-height: 1em;
+  background-color: transparent;
+  border-style: none;
+}
+
+.c13 {
+  padding: 2px;
+}
+
+.c12 {
+  display: flex;
+  justify-content: space-between;
+  padding: 3em 0;
+  border-top: 1px solid #666;
+}
+
+.c0 {
+  max-width: calc(768px + 16px * 2);
+  margin: 0 auto;
+  display: flex;
+  min-height: 100%;
+  padding: 0 16px;
+  flex-direction: column;
+}
+
+.c8 {
+  font-size: 1.5em;
+}
+
+.c10 {
+  color: black;
+  margin-left: 0.4em;
+}
+
+.c6 {
+  margin: 3em auto;
+}
+
+.c6:first-child {
+  margin-top: 0;
+}
+
+.c7 {
+  text-align: center;
+}
+
+.c9 {
+  margin-bottom: 1em;
+}
+
+.c11 {
+  outline: none;
+  border: none;
+  border-bottom: 1px dotted #999;
+  background-color: transparent;
+}
+
+@keyframes k0 {
+  0%, 39%, 100% {
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
 <div
-  class="App__AppWrapper-sc-13edzow-0 hkoFa-d"
+  class="c0"
 >
   <div>
     <a
-      class="A-sc-br8h0y-0 A-sc-p44m4v-0 nCqeQ pbVTO"
+      class="c1 c2"
       href="https://www.reactboilerplate.com/"
     >
       <img
         alt="react-boilerplate - Logo"
-        class="Img-sc-9pa8on-0 eyURhp"
-        src="IMAGE_MOCK"
+        class="c3"
+        src="/app/components/Header/banner.jpg"
       />
     </a>
     <div
-      class="NavBar-sc-3b48xb-0 fKjCVu"
+      class="c4"
     >
       <a
-        class="HeaderLink-sc-1mtyaiv-0 jwTynV"
+        class="c5"
         data-discover="true"
         href="/"
       >
         Home
       </a>
       <a
-        class="HeaderLink-sc-1mtyaiv-0 jwTynV"
+        class="c5"
         data-discover="true"
         href="/features"
       >
@@ -37,10 +150,10 @@ exports[`<App /> should render the lazily loaded home page and match the snapsho
   <article>
     <div>
       <section
-        class="Section-sc-1eulrsm-0 CenteredSection-sc-6zy0wx-0 bQaudz iZCwig"
+        class="c6 c7"
       >
         <h2
-          class="H2-sc-egphza-0 hTHTvN"
+          class="c8"
         >
           Start your next react project in seconds
         </h2>
@@ -49,27 +162,27 @@ exports[`<App /> should render the lazily loaded home page and match the snapsho
         </p>
       </section>
       <section
-        class="Section-sc-1eulrsm-0 bQaudz"
+        class="c6"
       >
         <h2
-          class="H2-sc-egphza-0 hTHTvN"
+          class="c8"
         >
           Try me!
         </h2>
         <form
-          class="Form-sc-dmhz4x-0 jIbQPj"
+          class="c9"
         >
           <label
             for="username"
           >
             Show Github repositories by
             <span
-              class="AtPrefix-sc-1suuq8o-0 crNkTL"
+              class="c10"
             >
               @
             </span>
             <input
-              class="Input-sc-19rkjmi-0 bJVuZg"
+              class="c11"
               id="username"
               placeholder="mxstbr"
               type="text"
@@ -81,17 +194,17 @@ exports[`<App /> should render the lazily loaded home page and match the snapsho
     </div>
   </article>
   <footer
-    class="Wrapper-sc-wcfdfo-0 ktcQrD"
+    class="c12"
   >
     <section>
       This project is licensed under the MIT license.
     </section>
     <section>
       <div
-        class="Wrapper-sc-xnjoq9-0 kIhhLM"
+        class="c13"
       >
         <select
-          class="Select-sc-1sm01tk-0 PzQQz"
+          class="c14"
         >
           <option
             value="en"
@@ -109,7 +222,7 @@ exports[`<App /> should render the lazily loaded home page and match the snapsho
     <section>
       Made with love by 
       <a
-        class="A-sc-br8h0y-0 nCqeQ"
+        class="c1"
         href="https://twitter.com/mxstbr"
       >
         Max Stoiber

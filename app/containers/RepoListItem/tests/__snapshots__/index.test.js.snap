@@ -1,29 +1,86 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<RepoListItem /> should render a ListItem 1`] = `
+exports[`<RepoListItem /> > should render a ListItem 1`] = `
+.c1 {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+}
+
+.c0 {
+  width: 100%;
+  height: 3em;
+  display: flex;
+  align-items: center;
+  position: relative;
+  border-top: 1px solid #eee;
+}
+
+.c0:first-child {
+  border-top: none;
+}
+
+.c6 {
+  fill: #ccc;
+  margin-right: 0.25em;
+}
+
+.c3 {
+  color: #41addd;
+}
+
+.c3:hover {
+  color: #6cc0e5;
+}
+
+.c5 {
+  height: 100%;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.c4 {
+  height: 100%;
+  color: black;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.c2 {
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
 <li
-  class="Wrapper-sc-euo0oy-0 gpxkMV"
+  class="c0"
 >
   <div
-    class="Item-sc-3y9mie-0 kSELwM"
+    class="c1"
   >
     <div
-      class="Wrapper-sc-17s0rao-0 hBBXpl"
+      class="c2"
     >
       <a
-        class="A-sc-br8h0y-0 RepoLink-sc-pvpwpn-0 nCqeQ kknWnj"
+        class="c3 c4"
         href="https://github.com/react-boilerplate/react-boilerplate"
         target="_blank"
       >
         react-boilerplate/react-boilerplate
       </a>
       <a
-        class="A-sc-br8h0y-0 IssueLink-sc-uyzonb-0 nCqeQ hEafYh"
+        class="c3 c5"
         href="https://github.com/react-boilerplate/react-boilerplate/issues"
         target="_blank"
       >
         <svg
-          class="IssueIcon-sc-s8m34y-0 cZuUeV"
+          class="c6"
           height="1em"
           width="0.875em"
         >

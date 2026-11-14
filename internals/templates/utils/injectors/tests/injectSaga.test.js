@@ -1,4 +1,3 @@
-/* eslint-disable no-import-assign, import/namespace */
 /**
  * Test injectors
  */
@@ -9,7 +8,9 @@ import { render } from '@testing-library/react';
 
 import configureStore from '../../../configureStore';
 import injectSaga, { useInjectSaga } from '../injectSaga';
-import * as sagaInjectors from '../sagaInjectors';
+import getInjectors from '../sagaInjectors';
+
+vi.mock('../sagaInjectors', () => ({ default: vi.fn() }));
 
 // Fixtures
 const Component = props => (
@@ -25,22 +26,18 @@ describe('injectSaga decorator', () => {
   let injectors;
   let ComponentWithSaga;
 
-  beforeAll(() => {
-    sagaInjectors.default = jest.fn().mockImplementation(() => injectors);
-  });
-
   beforeEach(() => {
     store = configureStore({});
     injectors = {
-      injectSaga: jest.fn(),
-      ejectSaga: jest.fn(),
+      injectSaga: vi.fn(),
+      ejectSaga: vi.fn(),
     };
+    getInjectors.mockImplementation(() => injectors);
     ComponentWithSaga = injectSaga({
       key: 'test',
       saga: testSaga,
       mode: 'testMode',
     })(Component);
-    sagaInjectors.default.mockClear();
   });
 
   it('should inject given saga, mode, and props', () => {
@@ -96,16 +93,13 @@ describe('useInjectSaga hook', () => {
   let injectors;
   let ComponentWithSaga;
 
-  beforeAll(() => {
-    sagaInjectors.default = jest.fn().mockImplementation(() => injectors);
-  });
-
   beforeEach(() => {
     store = configureStore({});
     injectors = {
-      injectSaga: jest.fn(),
-      ejectSaga: jest.fn(),
+      injectSaga: vi.fn(),
+      ejectSaga: vi.fn(),
     };
+    getInjectors.mockImplementation(() => injectors);
     ComponentWithSaga = () => {
       useInjectSaga({
         key: 'test',
@@ -114,7 +108,6 @@ describe('useInjectSaga hook', () => {
       });
       return null;
     };
-    sagaInjectors.default.mockClear();
   });
 
   it('should inject given saga and mode', () => {

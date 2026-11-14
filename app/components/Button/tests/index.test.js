@@ -37,7 +37,8 @@ describe('<Button />', () => {
   });
 
   it('should handle click events', () => {
-    const onClickSpy = jest.fn();
+    // preventDefault stops jsdom from trying to navigate to the link's href
+    const onClickSpy = vi.fn(event => event.preventDefault());
     const { button } = renderComponent({ onClick: onClickSpy });
     fireEvent.click(button);
     expect(onClickSpy).toHaveBeenCalled();

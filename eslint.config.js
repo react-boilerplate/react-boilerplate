@@ -41,10 +41,10 @@ module.exports = [
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
-      globals: { ...globals.browser, ...globals.node, ...globals.jest },
+      globals: { ...globals.browser, ...globals.node, ...globals.vitest },
     },
     settings: {
-      react: { version: 'detect' },
+      react: { version: require('react/package.json').version },
       'import/resolver': {
         node: {
           moduleDirectory: ['node_modules', 'app'],
@@ -58,9 +58,12 @@ module.exports = [
       'class-methods-use-this': 0,
       'import/imports-first': 0,
       'import/newline-after-import': 0,
+      // Replaces circular-dependency-plugin: cycles are reported at lint time
+      'import/no-cycle': 2,
       'import/no-dynamic-require': 0,
       'import/no-named-as-default': 0,
-      'import/no-unresolved': 2,
+      // the node resolver cannot read package `exports` maps
+      'import/no-unresolved': [2, { ignore: ['^vitest/'] }],
       'import/no-webpack-loader-syntax': 0,
       'import/prefer-default-export': 0,
       'import/no-extraneous-dependencies': [
@@ -71,7 +74,7 @@ module.exports = [
             '**/tests/**',
             'internals/**',
             'server/**',
-            '*.config.js',
+            '*.config.{js,mjs}',
           ],
         },
       ],
@@ -121,11 +124,16 @@ module.exports = [
   },
   {
     files: [
-      'internals/{scripts,generators,webpack,mocks,testing}/**/*.js',
+      'internals/{scripts,generators,webpack,mocks}/**/*.js',
       'server/**/*.js',
       '*.config.js',
     ],
     languageOptions: { sourceType: 'commonjs' },
   },
   prettierRecommended,
+  {
+    // Command line tools print to the terminal on purpose
+    files: ['internals/**/*.{js,mjs}', 'server/**/*.js'],
+    rules: { 'no-console': 0 },
+  },
 ];

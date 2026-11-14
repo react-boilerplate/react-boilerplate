@@ -49,6 +49,10 @@ export const REPLACEMENTS = {
     note: 'already wired in utils/history.js',
   },
   'react-loadable': { to: [], note: 'use React.lazy via utils/loadable.js' },
+  'loadable-components': {
+    to: [],
+    note: 'renamed to @loadable/component; the boilerplate uses React.lazy via utils/loadable.js',
+  },
   'react-hot-loader': {
     to: [],
     note: 'react-refresh is configured by the boilerplate',
@@ -355,8 +359,12 @@ export function upgradeDependencies(
         `${name}: ${r.deprecated.split('\n')[0].slice(0, 140)}`,
       );
     if (!r.version) {
+      // Keeping it would make `npm install` fail for the whole project, so it
+      // is taken out and reported; imports of it must be replaced by hand
+      sections.forEach(s => delete pkg[s][name]);
+      delete stack[name];
       report.unresolved.push(
-        `${name}@${current}: no published version fits (${r.latestBlockedBy.join('; ')}) – kept as is, expect peer conflicts`,
+        `${name}@${current} was REMOVED from package.json: no published version supports the new stack (${r.latestBlockedBy.join('; ')}). Find a maintained replacement for it`,
       );
       continue;
     }

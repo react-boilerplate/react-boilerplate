@@ -1,4 +1,3 @@
-/* eslint-disable no-import-assign, import/namespace */
 import { Provider } from 'react-redux';
 import { render, fireEvent } from '@testing-library/react';
 
@@ -9,11 +8,16 @@ import LanguageProvider from '../../LanguageProvider';
 import configureStore from '../../../configureStore';
 import { translationMessages } from '../../../i18n';
 
+vi.mock('../../LanguageProvider/actions', async importOriginal => ({
+  ...(await importOriginal()),
+  changeLocale: vi.fn(),
+}));
+
 describe('<LocaleToggle />', () => {
   let store;
 
-  beforeAll(() => {
-    actions.changeLocale = jest.fn(() => ({ type: 'test' }));
+  beforeEach(() => {
+    actions.changeLocale.mockImplementation(() => ({ type: 'test' }));
     store = configureStore({});
   });
 

@@ -1,8 +1,9 @@
+// Babel compiles the app for webpack only; tests are transformed by Vitest.
 module.exports = api => {
   const env = api.env();
   return {
     presets: [
-      ['@babel/preset-env', { modules: env === 'test' ? 'commonjs' : false }],
+      ['@babel/preset-env', { modules: false }],
       ['@babel/preset-react', { runtime: 'automatic' }],
     ],
     plugins: [
@@ -13,7 +14,6 @@ module.exports = api => {
       production: {
         only: ['app'],
         plugins: [
-          'lodash',
           'transform-react-remove-prop-types',
           '@babel/plugin-transform-react-constant-elements',
         ],

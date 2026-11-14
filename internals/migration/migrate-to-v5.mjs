@@ -111,10 +111,9 @@ const COPY_FROM_BOILERPLATE = [
   'internals/testing',
   'internals/scripts',
   'internals/generators',
-  'internals/mocks',
   'server',
   'babel.config.js',
-  'jest.config.js',
+  'vitest.config.mjs',
   'eslint.config.js',
   '.stylelintrc.json',
   '.prettierrc',
@@ -153,6 +152,8 @@ const DELETE_IN_TARGET = [
   'app/utils/tests/sagaInjectors.test.js',
   'app/utils/tests/checkStore.test.js',
   'app/utils/tests/history.test.js',
+  'jest.config.js',
+  'internals/mocks',
   // example-app templates shipped with the boilerplate (only used by `npm run clean`)
   'internals/templates',
 ];
@@ -255,11 +256,21 @@ const REMOVED = [
   'pre-commit',
   'coveralls',
   'webpack-pwa-manifest',
+  '@babel/cli',
+  '@babel/register',
+  'glob',
   'react-helmet',
   'enzyme',
   'enzyme-adapter-react-16',
   'enzyme-to-json',
   'jest-cli',
+  'jest',
+  'babel-jest',
+  'jest-environment-jsdom',
+  'jest-watch-typeahead',
+  'babel-plugin-lodash',
+  'circular-dependency-plugin',
+  'workbox-webpack-plugin',
   'babel-plugin-react-transform',
   'react-transform-hmr',
 ];
@@ -316,6 +327,16 @@ targetPkg['lint-staged'] = v5Pkg['lint-staged'];
 delete targetPkg.husky;
 delete targetPkg['pre-commit'];
 delete targetPkg.resolutions;
+delete targetPkg.jest;
+// install-script policy for dependencies (npm 11 blocks them unless listed)
+if (v5Pkg.allowScripts)
+  targetPkg.allowScripts = {
+    ...v5Pkg.allowScripts,
+    ...(targetPkg.allowScripts || {}),
+  };
+// patched transitive versions (see `overrides` in the boilerplate package.json)
+if (v5Pkg.overrides)
+  targetPkg.overrides = { ...(targetPkg.overrides || {}), ...v5Pkg.overrides };
 const sortObj = o =>
   Object.fromEntries(Object.entries(o).sort(([x], [y]) => x.localeCompare(y)));
 targetPkg.dependencies = sortObj(targetPkg.dependencies);
@@ -409,7 +430,7 @@ const codemods = [
         )
         .replace(/<\/ConnectedRouter>/g, '</Router>')
         .replace(
-          /import \{ connectRouter \} from 'connected-react-router';\n/g,
+          /import \{ connectRouter \} from 'connected-react-router(?:\/immutable)?';\n/g,
           "import { routerReducer } from 'utils/history';\n",
         )
         .replace(/router: connectRouter\(history\),/g, 'router: routerReducer,')
@@ -440,6 +461,14 @@ const codemods = [
           '<Route path="*" element={<$1 />} />',
         )
         .replace(/\bRedirect\b/g, 'Navigate'),
+  ],
+  [
+    'loadable-components → utils/loadable (React.lazy)',
+    s =>
+      s.replace(
+        /^import (\w+) from '(?:loadable-components|react-loadable|@loadable\/component)';$/gm,
+        "import $1 from 'utils/loadable';",
+      ),
   ],
   [
     'react-hot-loader removed',
@@ -589,7 +618,7 @@ const codemods = [
         /from 'react-testing-library'/g,
         "from '@testing-library/react'",
       );
-      // jest-dom matchers are registered globally by jest.config.js
+      // jest-dom matchers are registered globally by internals/testing/test-bundler.js
       s = s.replace(/^import 'jest-dom\/extend-expect';\n/gm, '');
       s = s.replace(/^import '@testing-library\/jest-dom[^']*';\n/gm, '');
       s = s.replace(
@@ -627,6 +656,70 @@ const codemods = [
     },
   ],
   [
+    'i18n.js / locales.js: CommonJS → ES modules',
+    (s, file) => {
+      if (!/app\/(i18n|locales)\.js$/.test(file)) return s;
+      s = s.replace(
+        /^const (\{[^}]+\}|\w+) = require\(('[^']+')\);$/gm,
+        'import $1 from $2;',
+      );
+      const reExported = [];
+      s = s.replace(/^exports\.(\w+) = (.+);$/gm, (line, name, value) => {
+        if (value !== name) return `export const ${name} = ${value};`;
+        reExported.push(name);
+        return '';
+      });
+      // multi-line `exports.x = [` … `];`
+      s = s.replace(/^exports\.(\w+) = /gm, 'export const $1 = ');
+      if (reExported.length) {
+        s = `${s.replace(/\n+$/, '\n')}\nexport { ${reExported.join(', ')} };\n`;
+      }
+      return s.replace(
+        / \*\n \* {3}IMPORTANT: This file is used by the internal build\n \* {3}script `extract-intl`, and must use CommonJS module syntax\n \* {3}You CANNOT use import\/export in this file\.\n/,
+        '',
+      );
+    },
+  ],
+  [
+    'tests: Jest → Vitest (vi.fn, vi.mock, module mocks)',
+    (s, file) => {
+      if (!/\.test\.jsx?$/.test(file) && !/\/tests\//.test(file)) return s;
+      s = s.replace(/\bjest\.(?=[a-zA-Z]+\()/g, 'vi.');
+      s = s.replace(/^import 'whatwg-fetch';\n/gm, '');
+      // `import * as ns from 'x'` + `ns.fn = vi.fn(impl)` cannot work with ES
+      // modules (namespaces are read-only): turn it into a hoisted module mock
+      const namespaces = [
+        ...s.matchAll(/^import \* as (\w+) from '([^']+)';$/gm),
+      ];
+      for (const [, ns, source] of namespaces) {
+        const assign = new RegExp(
+          `^[ \\t]*${ns}\\.(\\w+) = vi\\.fn\\((.*)\\);\\n`,
+          'gm',
+        );
+        const mocked = [...s.matchAll(assign)];
+        if (!mocked.length) continue;
+        s = s.replace(assign, '');
+        const members = mocked
+          .map(([, name, impl]) => `  ${name}: vi.fn(${impl}),`)
+          .join('\n');
+        const block = `vi.mock('${source}', async importOriginal => ({\n  ...(await importOriginal()),\n${members}\n}));\n`;
+        const imports = [...s.matchAll(/^import [^;]+;\n/gm)];
+        const last = imports[imports.length - 1];
+        const at = last.index + last[0].length;
+        s = `${s.slice(0, at)}\n${block}${s.slice(at)}`;
+      }
+      // vi.mock of a JSON/default-export module needs a `default` key
+      s = s.replace(
+        /vi\.mock\(('[^']+\.json'), \(\) => \(\{\n((?: {2}.*\n)*?)\}\)\);/g,
+        (m, source, body) =>
+          body.includes('default:')
+            ? m
+            : `vi.mock(${source}, () => ({\n  default: {\n${body.replace(/^/gm, '  ').replace(/ {2}$/, '')}  },\n}));`,
+      );
+      return s;
+    },
+  ],
+  [
     'tests: obsolete cases (styled-components 4 prop filtering, React 18 propTypes warning, compose devtools)',
     (s, file) => {
       if (!/\.test\.jsx?$/.test(file)) return s;
@@ -644,6 +737,53 @@ const codemods = [
         /\ndescribe\('configureStore params'[^\n]*\n(?:.*\n)*?\}\);\n/,
         '\n',
       );
+      return s;
+    },
+  ],
+  [
+    'example app: invalid CSS value in RepoListItem/Wrapper',
+    (s, file) =>
+      /RepoListItem\/Wrapper\.js$/.test(file)
+        ? s.replace(/^\s*align-items: space-between;\n/m, '')
+        : s,
+  ],
+  [
+    'example app: stock files replaced by their v5 versions',
+    (s, file) => {
+      // Only files that still match what the boilerplate shipped are replaced
+      const stock = [
+        [
+          /components\/List\/index\.js$/,
+          /let content = <div \/>;[\s\S]*content = <ComponentToRender \/>;/,
+          'app/components/List/index.js',
+        ],
+        [
+          /utils\/tests\/request\.test\.js$/,
+          /'\/thisurliscorrect'[\s\S]*\bdone\b/,
+          'app/utils/tests/request.test.js',
+        ],
+        [
+          /containers\/App\/tests\/index\.test\.js$/,
+          /ShallowRenderer[\s\S]*renderer\.render\(<App \/>\)/,
+          'internals/templates/containers/App/tests/index.test.js',
+        ],
+      ];
+      for (const [name, shape, replacement] of stock) {
+        if (name.test(file) && shape.test(s)) return read(b(replacement));
+      }
+      if (/components\/Button\/tests\/index\.test\.js$/.test(file)) {
+        // a real click on <a href> makes jsdom attempt a navigation
+        s = s.replace(
+          /const onClickSpy = (?:jest|vi)\.fn\(\);/,
+          'const onClickSpy = vi.fn(event => event.preventDefault());',
+        );
+      }
+      if (/containers\/HomePage\/index\.js$/.test(file)) {
+        s = s.replace(
+          /(if \(username && username\.trim\(\)\.length > 0\) onSubmitForm\(\);\n)(\s*)\}, \[\]\);/,
+          '$1$2  // eslint-disable-next-line react-hooks/exhaustive-deps\n$2}, []);',
+        );
+      }
       return s;
     },
   ],
@@ -684,6 +824,37 @@ const codemods = [
 ];
 
 const MANUAL = [
+  [
+    /from 'enzyme'|from 'styled-components\/test-utils'/,
+    'enzyme has no adapter for React 17+: rewrite this test with @testing-library/react (render, screen, fireEvent)',
+  ],
+  [
+    /from 'redux-immutable'|from 'immutable'|\bfromJS\(|state\.get\(|\.getIn\(|\.toJS\(\)/,
+    'immutable.js state: v5 reducers are plain objects updated with immer (see docs/js/immer.md); rewrite the reducer/selectors or keep immutable and adapt reducers.js yourself',
+  ],
+  [
+    /\b(?:it|test)\((?:[^\n]*), (?:\(?done\)?) =>/,
+    'Vitest has no `done` callback: return a promise or use async/await',
+  ],
+  [
+    // a mock assigned onto an `import * as ns` namespace
+    src => {
+      for (const [, ns] of src.matchAll(/^import \* as (\w+) from /gm)) {
+        const m = src.match(new RegExp(`^[ \\t]*${ns}\\.\\w+ = `, 'm'));
+        if (m) return m;
+      }
+      return null;
+    },
+    'assigning onto an imported module does not work with ES modules: use vi.mock() or vi.spyOn()',
+  ],
+  [
+    /\bvi\.mock\([^)]*\brequire\(|\brequire\.requireActual|\bjest\.requireActual/,
+    'use `await vi.importActual()` / the importOriginal argument instead of requireActual',
+  ],
+  [
+    /\bvi\.(?:genMockFromModule|enableAutomock|setMock)\b/,
+    'this Jest-only API has no Vitest equivalent: see https://vitest.dev/guide/migration',
+  ],
   [
     /\bwithRouter\b/,
     'withRouter was removed in react-router 6+: use useNavigate/useLocation/useParams',
@@ -733,14 +904,14 @@ if (!exists(t('app/locales.js')) && exists(t('app/i18n.js'))) {
   if (dl && al) {
     write(
       t('app/locales.js'),
-      `exports.DEFAULT_LOCALE = ${dl[1]};\n\n// prettier-ignore\nexports.appLocales = ${al[1]};\n`,
+      `export const DEFAULT_LOCALE = ${dl[1]};\n\n// prettier-ignore\nexport const appLocales = ${al[1]};\n`,
     );
     write(
       t('app/i18n.js'),
       i18n
         .replace(
           dl[0],
-          "const { DEFAULT_LOCALE, appLocales } = require('./locales');",
+          "import { DEFAULT_LOCALE, appLocales } from './locales';",
         )
         .replace(`${al[0]}\n`, ''),
     );
@@ -765,7 +936,7 @@ for (const file of files) {
   // the v5 injectors are copied in by this script; nothing to review there
   const skipManual = /app\/utils\/injectors\//.test(file);
   for (const [re, msg] of skipManual ? [] : MANUAL) {
-    const m = src.match(re);
+    const m = typeof re === 'function' ? re(src) : src.match(re);
     if (m) warn(path.relative(TARGET, file), lineOf(src, m.index), msg);
   }
   if (src !== original) write(file, src);
@@ -773,7 +944,7 @@ for (const file of files) {
 Object.entries(counts).forEach(([name, n]) => ok(`${name}: ${n} file(s)`));
 if (!Object.keys(counts).length) info('no codemod changed a file');
 
-// stale snapshots will be rewritten by `jest -u`
+// stale snapshots will be rewritten by `vitest run -u`
 if (!DRY) {
   const snaps = [];
   const findSnaps = dir => {
@@ -786,7 +957,7 @@ if (!DRY) {
   findSnaps(t('app'));
   snaps.forEach(p => fs.rmSync(p, { recursive: true, force: true }));
   ok(
-    `removed ${snaps.length} snapshot folder(s); run \`npx jest -u\` to regenerate`,
+    `removed ${snaps.length} snapshot folder(s); run \`npx vitest run -u\` to regenerate`,
   );
 }
 
@@ -799,7 +970,7 @@ if (!DRY && !flags.has('--skip-install')) {
   // On a peer conflict, back off only the package npm complains about to the
   // newest version that fits, then retry (never --legacy-peer-deps).
   const backedOff = new Set();
-  for (let attempt = 1; attempt <= 4; attempt += 1) {
+  for (let attempt = 1; attempt <= 8; attempt += 1) {
     try {
       execSync('npm install', {
         cwd: TARGET,
@@ -814,22 +985,29 @@ if (!DRY && !flags.has('--skip-install')) {
         !culprit ||
         backedOff.has(culprit) ||
         !stack[culprit] ||
-        attempt === 4
+        attempt === 8
       ) {
         process.stderr.write(stderr);
         fail('npm install failed; see the ERESOLVE output above');
       }
       backedOff.add(culprit);
       const r = resolveCompatible(culprit, stack, nodeVersion, 60);
-      if (!r.version) {
-        process.stderr.write(stderr);
-        fail(
-          `npm install failed on ${culprit} and no published version fits the stack`,
-        );
-      }
       const section = targetPkg.dependencies[culprit]
         ? 'dependencies'
         : 'devDependencies';
+      if (!r.version) {
+        // nothing published supports the new stack: take it out so the rest
+        // of the project installs, and report it
+        delete targetPkg[section][culprit];
+        warn(
+          'package.json',
+          1,
+          `${culprit} was REMOVED: no published version supports the new stack. Find a maintained replacement for it`,
+        );
+        write(t('package.json'), `${JSON.stringify(targetPkg, null, 2)}\n`);
+        info(`retrying npm install without ${culprit}…`);
+        continue;
+      }
       warn(
         'package.json',
         1,
@@ -856,6 +1034,44 @@ if (!DRY && !flags.has('--skip-install')) {
       1,
       'eslint --fix reported remaining problems; run `npm run lint`',
     );
+  }
+  // stylelint 18 validates property values; surface findings instead of
+  // letting `npm test` fail on them later
+  try {
+    execFileSync(
+      t('node_modules/.bin/stylelint'),
+      ['app/**/*.{js,jsx}', '--quiet'],
+      { cwd: TARGET, stdio: 'pipe' },
+    );
+  } catch (e) {
+    const out = `${e.stdout || ''}`;
+    const count = (out.match(/✖/g) || []).length;
+    warn(
+      'app/',
+      1,
+      `stylelint reports problems in your styled-components CSS (${count || 'some'}); run \`npm run lint:css\``,
+    );
+  }
+  // npm 11 blocks dependency install scripts until each one is approved or
+  // denied in package.json; list the undecided ones instead of leaving a
+  // warning on every install
+  try {
+    const pending = execSync('npm install-scripts ls', {
+      cwd: TARGET,
+      stdio: ['ignore', 'pipe', 'ignore'],
+    })
+      .toString()
+      .split('\n')
+      .filter(line => /^\s+\S+@\d/.test(line))
+      .map(line => line.trim().split(' ')[0]);
+    if (pending.length)
+      warn(
+        'package.json',
+        1,
+        `dependencies with install scripts awaiting your decision: ${pending.join(', ')} (run \`npm install-scripts approve <pkg>\` or \`deny <pkg>\`)`,
+      );
+  } catch {
+    // older npm without the install-scripts command
   }
   for (const cmd of depReport.codemods) {
     info(`running ${cmd}…`);
@@ -889,6 +1105,6 @@ if (depReport.replaced.some(r => r.startsWith('@material-ui/'))) {
 }
 log(styleText('bold', '\nVerify'));
 log(
-  '  nvm use 24 && npm run lint && npx jest -u && npm test && npm run build && npm start',
+  '  nvm use 24 && npm run lint && npx vitest run -u && npm test && npm run build && npm start',
 );
 log('  then delete .v5-migration-backup/ once everything is green\n');

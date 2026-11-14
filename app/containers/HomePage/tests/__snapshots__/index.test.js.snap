@@ -1,13 +1,45 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<HomePage /> should render and match the snapshot 1`] = `
+exports[`<HomePage /> > should render and match the snapshot 1`] = `
+.c2 {
+  font-size: 1.5em;
+}
+
+.c4 {
+  color: black;
+  margin-left: 0.4em;
+}
+
+.c0 {
+  margin: 3em auto;
+}
+
+.c0:first-child {
+  margin-top: 0;
+}
+
+.c1 {
+  text-align: center;
+}
+
+.c3 {
+  margin-bottom: 1em;
+}
+
+.c5 {
+  outline: none;
+  border: none;
+  border-bottom: 1px dotted #999;
+  background-color: transparent;
+}
+
 <article>
   <div>
     <section
-      class="Section-sc-1eulrsm-0 CenteredSection-sc-6zy0wx-0 bQaudz iZCwig"
+      class="c0 c1"
     >
       <h2
-        class="H2-sc-egphza-0 hTHTvN"
+        class="c2"
       >
         Start your next react project in seconds
       </h2>
@@ -16,27 +48,27 @@ exports[`<HomePage /> should render and match the snapshot 1`] = `
       </p>
     </section>
     <section
-      class="Section-sc-1eulrsm-0 bQaudz"
+      class="c0"
     >
       <h2
-        class="H2-sc-egphza-0 hTHTvN"
+        class="c2"
       >
         Try me!
       </h2>
       <form
-        class="Form-sc-dmhz4x-0 jIbQPj"
+        class="c3"
       >
         <label
           for="username"
         >
           Show Github repositories by
           <span
-            class="AtPrefix-sc-1suuq8o-0 crNkTL"
+            class="c4"
           >
             @
           </span>
           <input
-            class="Input-sc-19rkjmi-0 bJVuZg"
+            class="c5"
             id="username"
             placeholder="mxstbr"
             type="text"

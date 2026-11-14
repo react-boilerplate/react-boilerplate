@@ -23,9 +23,6 @@ const {
   removeGitRepository,
 } = require('./helpers/git-utils');
 
-process.stdin.resume();
-process.stdin.setEncoding('utf8');
-
 process.stdout.write('\n');
 let interval = -1;
 
@@ -47,19 +44,26 @@ function deleteFileInCurrentDir(file) {
  */
 function askUserIfWeShouldRemoveRepo() {
   return new Promise(resolve => {
-    process.stdout.write(
+    const rl = readline.createInterface({
+      input: process.stdin,
+      output: process.stdout,
+    });
+    let answered = false;
+    rl.question(
       '\nDo you want to delete the current git repository and create a new one? [Y/n] ',
+      input => {
+        answered = true;
+        rl.close();
+        resolve((input.trim().toLowerCase() || 'y') === 'y');
+      },
     );
-    process.stdin.resume();
-    process.stdin.on('data', pData => {
-      const answer =
-        pData
-          .toString()
-          .trim()
-          .toLowerCase() || 'y';
-
-      /* eslint-disable-next-line no-unused-expressions */
-      answer === 'y' ? resolve(true) : resolve(false);
+    // No terminal to answer on (CI, piped input that already ended):
+    // keep the existing repository instead of exiting silently
+    rl.on('close', () => {
+      if (!answered) {
+        process.stdout.write('\nNo answer received, keeping the repository.\n');
+        resolve(false);
+      }
     });
   });
 }

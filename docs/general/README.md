@@ -89,7 +89,7 @@ ServiceWorker and a fallback to AppCache, so this feature even works on older
 browsers!
 
 > All your files are included automatically. No manual intervention needed
-> thanks to [Workbox](https://developer.chrome.com/docs/workbox) (`workbox-webpack-plugin`)
+> thanks to a small service worker emitted at build time (`internals/webpack/ServiceWorkerPlugin.js`)
 
 ### Add To Homescreen
 
@@ -125,9 +125,11 @@ and [`App/styles.css`](../../app/containers/App/styles.css))
 
 ## Image optimization
 
-Images often represent the majority of bytes downloaded on a web page, so image
-optimization can often be a notable performance improvement. Thanks to Webpack's
-[`image-loader`](https://github.com/tcoopman/image-webpack-loader), every PNG, JPEG, GIF and SVG images
-is optimized.
+Images often represent the majority of bytes downloaded on a web page. Webpack 5
+[asset modules](https://webpack.js.org/guides/asset-modules/) inline images smaller than 10 kB
+as data URLs and emit the rest as hashed files, so they are cached long-term.
 
-See [`image-loader`](https://github.com/tcoopman/image-webpack-loader) to customize optimizations options.
+Images are not recompressed by default (the native binaries that required were the most
+common cause of failed installs). To optimise them at build time add
+[`image-minimizer-webpack-plugin`](https://github.com/webpack-contrib/image-minimizer-webpack-plugin)
+with `sharp` to `optimization.minimizer` in `internals/webpack/webpack.prod.babel.js`.

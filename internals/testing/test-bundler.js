@@ -1,5 +1,5 @@
-// Runs before the jsdom test environment is set up (jest `setupFiles`).
-const { TextEncoder, TextDecoder } = require('node:util');
-
-Object.assign(globalThis, { TextEncoder, TextDecoder });
-require('whatwg-fetch');
+// Runs before every test file (vitest `setupFiles`).
+import '@testing-library/jest-dom/vitest';
+// Replaces generated styled-components class hashes with stable placeholders
+// and prints the component CSS in snapshots
+import 'jest-styled-components/vitest';

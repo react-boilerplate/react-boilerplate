@@ -60,7 +60,7 @@ module.exports = {
     actions.push({
       type: 'modify',
       path: '../../app/i18n.js',
-      pattern: /(const ..TranslationMessages = require\('\.\/translations\/..\.json'\);\n)(?!const ..TranslationMessages = require\('\.\/translations\/..\.json'\);\n)/g,
+      pattern: /(import ..TranslationMessages from '\.\/translations\/..\.json';\n)(?!import ..TranslationMessages from '\.\/translations\/..\.json';\n)/g,
       templateFile: './language/translation-messages.hbs',
     });
     actions.push({

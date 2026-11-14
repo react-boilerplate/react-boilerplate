@@ -1,20 +1,38 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<FeaturePage /> should render its heading 1`] = `
+exports[`<FeaturePage /> > should render its heading 1`] = `
+.c0 {
+  font-size: 2em;
+  margin-bottom: 0.25em;
+}
+
+.c1 {
+  font-family: Georgia,Times,'Times New Roman',serif;
+  padding-left: 1.75em;
+}
+
+.c2 {
+  margin: 1em 0;
+}
+
+.c3 {
+  font-weight: bold;
+}
+
 <div>
   <h1
-    class="H1-sc-tncdg6-0 dfxier"
+    class="c0"
   >
     Features
   </h1>
   <ul
-    class="List-sc-1aai6b-0 fHGlLe"
+    class="c1"
   >
     <li
-      class="ListItem-sc-27v6xc-0 cYvokF"
+      class="c2"
     >
       <p
-        class="ListItemTitle-sc-1t4skn3-0 bUvkJL"
+        class="c3"
       >
         Quick scaffolding
       </p>
@@ -24,10 +42,10 @@ exports[`<FeaturePage /> should render its heading 1`] = `
       </p>
     </li>
     <li
-      class="ListItem-sc-27v6xc-0 cYvokF"
+      class="c2"
     >
       <p
-        class="ListItemTitle-sc-1t4skn3-0 bUvkJL"
+        class="c3"
       >
         Instant feedback
       </p>
@@ -41,10 +59,10 @@ exports[`<FeaturePage /> should render its heading 1`] = `
       </p>
     </li>
     <li
-      class="ListItem-sc-27v6xc-0 cYvokF"
+      class="c2"
     >
       <p
-        class="ListItemTitle-sc-1t4skn3-0 bUvkJL"
+        class="c3"
       >
         Industry-standard routing
       </p>
@@ -58,10 +76,10 @@ exports[`<FeaturePage /> should render its heading 1`] = `
       </p>
     </li>
     <li
-      class="ListItem-sc-27v6xc-0 cYvokF"
+      class="c2"
     >
       <p
-        class="ListItemTitle-sc-1t4skn3-0 bUvkJL"
+        class="c3"
       >
         Offline-first
       </p>
@@ -73,10 +91,10 @@ exports[`<FeaturePage /> should render its heading 1`] = `
       </p>
     </li>
     <li
-      class="ListItem-sc-27v6xc-0 cYvokF"
+      class="c2"
     >
       <p
-        class="ListItemTitle-sc-1t4skn3-0 bUvkJL"
+        class="c3"
       >
         Complete i18n Standard Internationalization & Pluralization
       </p>

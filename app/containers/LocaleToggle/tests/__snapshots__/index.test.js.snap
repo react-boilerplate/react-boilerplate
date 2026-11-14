@@ -1,11 +1,21 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<LocaleToggle /> should match the snapshot 1`] = `
+exports[`<LocaleToggle /> > should match the snapshot 1`] = `
+.c1 {
+  line-height: 1em;
+  background-color: transparent;
+  border-style: none;
+}
+
+.c0 {
+  padding: 2px;
+}
+
 <div
-  class="Wrapper-sc-xnjoq9-0 kIhhLM"
+  class="c0"
 >
   <select
-    class="Select-sc-1sm01tk-0 PzQQz"
+    class="c1"
   >
     <option
       value="en"

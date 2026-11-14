@@ -1,4 +1,3 @@
-/* eslint-disable no-import-assign, import/namespace */
 /**
  * Test injectors
  */
@@ -8,7 +7,9 @@ import { render } from '@testing-library/react';
 
 import configureStore from '../../../configureStore';
 import injectReducer, { useInjectReducer } from '../injectReducer';
-import * as reducerInjectors from '../reducerInjectors';
+import getInjectors from '../reducerInjectors';
+
+vi.mock('../reducerInjectors', () => ({ default: vi.fn() }));
 
 // Fixtures
 const Component = props => (
@@ -21,17 +22,13 @@ describe('injectReducer decorator', () => {
   let injectors;
   let ComponentWithReducer;
 
-  beforeAll(() => {
-    reducerInjectors.default = jest.fn().mockImplementation(() => injectors);
-  });
-
   beforeEach(() => {
     store = configureStore({});
     injectors = {
-      injectReducer: jest.fn(),
+      injectReducer: vi.fn(),
     };
+    getInjectors.mockImplementation(() => injectors);
     ComponentWithReducer = injectReducer({ key: 'test', reducer })(Component);
-    reducerInjectors.default.mockClear();
   });
 
   it('should inject a given reducer', () => {
@@ -69,11 +66,11 @@ describe('useInjectReducer hook', () => {
   let injectors;
   let ComponentWithReducer;
 
-  beforeAll(() => {
+  beforeEach(() => {
     injectors = {
-      injectReducer: jest.fn(),
+      injectReducer: vi.fn(),
     };
-    reducerInjectors.default = jest.fn().mockImplementation(() => injectors);
+    getInjectors.mockImplementation(() => injectors);
     store = configureStore({});
     ComponentWithReducer = () => {
       useInjectReducer({ key: 'test', reducer });

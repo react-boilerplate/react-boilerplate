@@ -1,9 +1,9 @@
 // Important modules this config uses
 const path = require('path');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
-const { GenerateSW } = require('workbox-webpack-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
 const CompressionPlugin = require('compression-webpack-plugin');
+const ServiceWorkerPlugin = require('./ServiceWorkerPlugin');
 
 module.exports = require('./webpack.base.babel')({
   mode: 'production',
@@ -76,25 +76,24 @@ module.exports = require('./webpack.base.babel')({
       inject: true,
     }),
 
-    // Generate a service worker (build/service-worker.js) that precaches the
-    // app shell. Registered from app/app.js in production only.
-    new GenerateSW({
-      clientsClaim: true,
-      skipWaiting: true,
-      exclude: [/\.map$/, /\.htaccess$/, /\.gz$/],
-      navigateFallback: '/index.html',
-    }),
-
     new CompressionPlugin({
       algorithm: 'gzip',
       test: /\.js$|\.css$|\.html$/,
       threshold: 10240,
       minRatio: 0.8,
     }),
+
+    // Emit build/service-worker.js, which precaches the app shell so the app
+    // works offline. Registered from app/app.js in production only.
+    new ServiceWorkerPlugin(),
   ],
 
+  // Budgets for the uncompressed files; the server sends them gzipped
+  // (roughly a third of these sizes). Webpack warns when they are exceeded.
   performance: {
+    maxEntrypointSize: 800 * 1024,
+    maxAssetSize: 400 * 1024,
     assetFilter: assetFilename =>
-      !/(\.map$)|(^(main\.|favicon\.))/.test(assetFilename),
+      !/(\.map$)|(\.gz$)|(^(main\.|favicon\.))/.test(assetFilename),
   },
 });

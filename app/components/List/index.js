@@ -5,17 +5,14 @@ import Wrapper from './Wrapper';
 
 function List(props) {
   const ComponentToRender = props.component;
-  let content = <div />;
-
-  // If we have items, render them
-  if (props.items) {
-    content = props.items.map(item => (
+  // If we have items, render them, otherwise render a single component
+  const content = props.items ? (
+    props.items.map(item => (
       <ComponentToRender key={`item-${item.id}`} item={item} />
-    ));
-  } else {
-    // Otherwise render a single component
-    content = <ComponentToRender />;
-  }
+    ))
+  ) : (
+    <ComponentToRender />
+  );
 
   return (
     <Wrapper>

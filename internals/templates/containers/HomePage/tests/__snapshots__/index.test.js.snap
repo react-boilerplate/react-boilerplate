@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<HomePage /> should render and match the snapshot 1`] = `
+exports[`<HomePage /> > should render and match the snapshot 1`] = `
 <h1>
   This is the HomePage container!
 </h1>
