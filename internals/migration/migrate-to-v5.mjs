@@ -758,6 +758,12 @@ const codemods = [
           'app/components/List/index.js',
         ],
         [
+          // created a new styled component on every render
+          /components\/LoadingIndicator\/Circle\.js$/,
+          /const Circle = props => \{\s*const CirclePrimitive = styled\.div`/,
+          'app/components/LoadingIndicator/Circle.js',
+        ],
+        [
           /utils\/tests\/request\.test\.js$/,
           /'\/thisurliscorrect'[\s\S]*\bdone\b/,
           'app/utils/tests/request.test.js',
