@@ -4,7 +4,8 @@
 npm run start:tunnel
 ```
 
-This command will start a server and tunnel it with `ngrok`. You'll get a URL
+This command will start a server and tunnel it with `ngrok` (set `NGROK_AUTHTOKEN`
+in your environment first). You'll get a URL
 that looks a bit like this: `http://abcdef.ngrok.com`
 
 This URL will show the version of your application that's in the `build` folder,

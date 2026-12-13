@@ -1,6 +1,6 @@
-exports.DEFAULT_LOCALE = 'en';
+export const DEFAULT_LOCALE = 'en';
 
 // prettier-ignore
-exports.appLocales = [
+export const appLocales = [
   'en',
 ];

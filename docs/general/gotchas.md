@@ -6,7 +6,6 @@ These are some things to be aware of when using this boilerplate.
 - [Load reducers optimistically](#load-reducers-optimistically)
 - [Running tests in `watch` mode](#running-tests-in-watch-mode)
 - [When in doubt, re-install!](#when-in-doubt-re-install)
-- [Cleaning up Jest cache](#cleaning-up-jest-cache)
 - [Using short_name in Web App manifest](#using-short_name-in-web-app-manifest)
 
 ## Special images in HTML files
@@ -80,10 +79,6 @@ Re-install dependencies
 Build project
 
 - `npm run build`
-
-## Cleaning up Jest cache
-
-By default, Jest caches transformed modules, which may lead to faulty coverage reports. To prevent this, you'll have to clear the cache by running `npm run test -- --no-cache` as pointed out in [Jest docs](https://facebook.github.io/jest/docs/cli.html#cache)
 
 ## Using short_name in Web App manifest
 

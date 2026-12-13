@@ -2,8 +2,7 @@
  * Test the HomePage
  */
 
-import React from 'react';
-import { render, cleanup, fireEvent } from '@testing-library/react';
+import { render, fireEvent } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { Provider } from 'react-redux';
 
@@ -13,6 +12,12 @@ import configureStore from '../../../configureStore';
 import HomePage from '../index';
 import { initialState } from '../reducer';
 import { changeUsername } from '../actions';
+
+// loadRepos is mocked so that we can spy on it but also so that it doesn't trigger a network request
+vi.mock('containers/App/actions', async importOriginal => ({
+  ...(await importOriginal()),
+  loadRepos: vi.fn(),
+}));
 
 const renderHomePage = store =>
   render(
@@ -28,17 +33,10 @@ const renderHomePage = store =>
 describe('<HomePage />', () => {
   let store;
 
-  beforeAll(() => {
-    // loadRepos is mocked so that we can spy on it but also so that it doesn't trigger a network request
-    appActions.loadRepos = jest.fn(() => ({ type: '' }));
-  });
-
   beforeEach(() => {
     store = configureStore({});
-    appActions.loadRepos.mockClear();
+    appActions.loadRepos.mockImplementation(() => ({ type: '' }));
   });
-
-  afterEach(cleanup);
 
   it('should render and match the snapshot', () => {
     const {

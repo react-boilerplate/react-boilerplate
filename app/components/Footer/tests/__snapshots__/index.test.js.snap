@@ -1,22 +1,43 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<Footer /> should render and match the snapshot 1`] = `
+exports[`<Footer /> > should render and match the snapshot 1`] = `
+.c3 {
+  color: #41addd;
+}
+
+.c3:hover {
+  color: #6cc0e5;
+}
+
+.c2 {
+  line-height: 1em;
+  background-color: transparent;
+  border-style: none;
+}
+
+.c1 {
+  padding: 2px;
+}
+
+.c0 {
+  display: flex;
+  justify-content: space-between;
+  padding: 3em 0;
+  border-top: 1px solid #666;
+}
+
 <footer
-  className="Wrapper-wcfdfo-0 dPvBog"
+  class="c0"
 >
   <section>
-    <span>
-      This project is licensed under the MIT license.
-    </span>
+    This project is licensed under the MIT license.
   </section>
   <section>
     <div
-      className="Wrapper-xnjoq9-0 dNmQIR"
+      class="c1"
     >
       <select
-        className="Select-sc-1sm01tk-0 wIjFa"
-        onChange={[Function]}
-        value="en"
+        class="c2"
       >
         <option
           value="en"
@@ -32,18 +53,16 @@ exports[`<Footer /> should render and match the snapshot 1`] = `
     </div>
   </section>
   <section>
-    <span>
-      
-      Made with love by 
-      <a
-        className="A-br8h0y-0 dwVNvo"
-        href="https://twitter.com/mxstbr"
-      >
-        Max Stoiber
-      </a>
-      .
     
-    </span>
+      Made with love by 
+    <a
+      class="c3"
+      href="https://twitter.com/mxstbr"
+    >
+      Max Stoiber
+    </a>
+    .
+    
   </section>
 </footer>
 `;

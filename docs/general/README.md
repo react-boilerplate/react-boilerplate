@@ -65,11 +65,11 @@ visible page for the best performance.
 ## Industry-standard routing
 
 It's natural to want to add pages (e.g. `/about`) to your application, and
-routing makes this possible. Thanks to [react-router] with [connected-react-router],
+routing makes this possible. Thanks to [react-router] with [redux-first-history],
 that's as easy as pie and the url is auto-synced to your application state!
 
 [react-router]: https://github.com/ReactTraining/react-router
-[connected-react-router]: https://github.com/supasate/connected-react-router
+[redux-first-history]: https://github.com/salvoravida/redux-first-history
 
 ## Static code analysis
 
@@ -89,7 +89,7 @@ ServiceWorker and a fallback to AppCache, so this feature even works on older
 browsers!
 
 > All your files are included automatically. No manual intervention needed
-> thanks to Webpack's [`offline-plugin`](https://github.com/NekR/offline-plugin)
+> thanks to a small service worker emitted at build time (`internals/webpack/ServiceWorkerPlugin.js`)
 
 ### Add To Homescreen
 
@@ -125,9 +125,11 @@ and [`App/styles.css`](../../app/containers/App/styles.css))
 
 ## Image optimization
 
-Images often represent the majority of bytes downloaded on a web page, so image
-optimization can often be a notable performance improvement. Thanks to Webpack's
-[`image-loader`](https://github.com/tcoopman/image-webpack-loader), every PNG, JPEG, GIF and SVG images
-is optimized.
+Images often represent the majority of bytes downloaded on a web page. Webpack 5
+[asset modules](https://webpack.js.org/guides/asset-modules/) inline images smaller than 10 kB
+as data URLs and emit the rest as hashed files, so they are cached long-term.
 
-See [`image-loader`](https://github.com/tcoopman/image-webpack-loader) to customize optimizations options.
+Images are not recompressed by default (the native binaries that required were the most
+common cause of failed installs). To optimise them at build time add
+[`image-minimizer-webpack-plugin`](https://github.com/webpack-contrib/image-minimizer-webpack-plugin)
+with `sharp` to `optimization.minimizer` in `internals/webpack/webpack.prod.babel.js`.

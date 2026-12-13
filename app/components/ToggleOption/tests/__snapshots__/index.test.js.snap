@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<ToggleOption /> should render default language messages 1`] = `
+exports[`<ToggleOption /> > should render default language messages 1`] = `
 <option
   value="en"
 >

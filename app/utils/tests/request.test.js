@@ -2,13 +2,12 @@
  * Test the request function
  */
 
-import 'whatwg-fetch';
 import request from '../request';
 
 describe('request', () => {
   // Before each test, stub the fetch function
   beforeEach(() => {
-    window.fetch = jest.fn();
+    window.fetch = vi.fn();
   });
 
   describe('stubbing successful response', () => {
@@ -24,20 +23,16 @@ describe('request', () => {
       window.fetch.mockReturnValue(Promise.resolve(res));
     });
 
-    it('should format the response correctly', done => {
-      request('/thisurliscorrect')
-        .catch(done)
-        .then(json => {
-          expect(json.hello).toBe('world');
-          done();
-        });
+    it('should format the response correctly', async () => {
+      const json = await request('/thisurliscorrect');
+      expect(json.hello).toBe('world');
     });
   });
 
   describe('stubbing 204 response', () => {
     // Before each test, pretend we got a successful response
     beforeEach(() => {
-      const res = new Response('', {
+      const res = new Response(null, {
         status: 204,
         statusText: 'No Content',
       });
@@ -45,13 +40,9 @@ describe('request', () => {
       window.fetch.mockReturnValue(Promise.resolve(res));
     });
 
-    it('should return null on 204 response', done => {
-      request('/thisurliscorrect')
-        .catch(done)
-        .then(json => {
-          expect(json).toBeNull();
-          done();
-        });
+    it('should return null on 204 response', async () => {
+      const json = await request('/thisurliscorrect');
+      expect(json).toBeNull();
     });
   });
 
@@ -69,12 +60,10 @@ describe('request', () => {
       window.fetch.mockReturnValue(Promise.resolve(res));
     });
 
-    it('should catch errors', done => {
-      request('/thisdoesntexist').catch(err => {
-        expect(err.response.status).toBe(404);
-        expect(err.response.statusText).toBe('Not Found');
-        done();
-      });
+    it('should catch errors', async () => {
+      const err = await request('/thisdoesntexist').catch(e => e);
+      expect(err.response.status).toBe(404);
+      expect(err.response.statusText).toBe('Not Found');
     });
   });
 });

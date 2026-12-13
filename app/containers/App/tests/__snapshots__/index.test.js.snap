@@ -1,34 +1,234 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<App /> should render and match the snapshot 1`] = `
-<ForwardRef(App__AppWrapper)>
-  <Helmet
-    defaultTitle="React Boilerplate"
-    defer={true}
-    encodeSpecialCharacters={true}
-    titleTemplate="%s - React Boilerplate"
+exports[`<App /> > should render the lazily loaded home page and match the snapshot 1`] = `
+.c1 {
+  color: #41addd;
+}
+
+.c1:hover {
+  color: #6cc0e5;
+}
+
+.c2 {
+  padding: 2em 0;
+}
+
+.c3 {
+  width: 100%;
+  margin: 0 auto;
+  display: block;
+}
+
+.c4 {
+  text-align: center;
+}
+
+.c5 {
+  display: inline-flex;
+  padding: 0.25em 2em;
+  margin: 1em;
+  text-decoration: none;
+  border-radius: 4px;
+  -webkit-font-smoothing: antialiased;
+  -webkit-touch-callout: none;
+  user-select: none;
+  cursor: pointer;
+  outline: 0;
+  font-family: 'Helvetica Neue',Helvetica,Arial,sans-serif;
+  font-weight: bold;
+  font-size: 16px;
+  border: 2px solid #41addd;
+  color: #41addd;
+}
+
+.c5:active {
+  background: #41addd;
+  color: #fff;
+}
+
+.c14 {
+  line-height: 1em;
+  background-color: transparent;
+  border-style: none;
+}
+
+.c13 {
+  padding: 2px;
+}
+
+.c12 {
+  display: flex;
+  justify-content: space-between;
+  padding: 3em 0;
+  border-top: 1px solid #666;
+}
+
+.c0 {
+  max-width: calc(768px + 16px * 2);
+  margin: 0 auto;
+  display: flex;
+  min-height: 100%;
+  padding: 0 16px;
+  flex-direction: column;
+}
+
+.c8 {
+  font-size: 1.5em;
+}
+
+.c10 {
+  color: black;
+  margin-left: 0.4em;
+}
+
+.c6 {
+  margin: 3em auto;
+}
+
+.c6:first-child {
+  margin-top: 0;
+}
+
+.c7 {
+  text-align: center;
+}
+
+.c9 {
+  margin-bottom: 1em;
+}
+
+.c11 {
+  outline: none;
+  border: none;
+  border-bottom: 1px dotted #999;
+  background-color: transparent;
+}
+
+@keyframes k0 {
+  0%, 39%, 100% {
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+<div
+  class="c0"
+>
+  <div>
+    <a
+      class="c1 c2"
+      href="https://www.reactboilerplate.com/"
+    >
+      <img
+        alt="react-boilerplate - Logo"
+        class="c3"
+        src="/app/components/Header/banner.jpg"
+      />
+    </a>
+    <div
+      class="c4"
+    >
+      <a
+        class="c5"
+        data-discover="true"
+        href="/"
+      >
+        Home
+      </a>
+      <a
+        class="c5"
+        data-discover="true"
+        href="/features"
+      >
+        Features
+      </a>
+    </div>
+  </div>
+  <article>
+    <div>
+      <section
+        class="c6 c7"
+      >
+        <h2
+          class="c8"
+        >
+          Start your next react project in seconds
+        </h2>
+        <p>
+          A highly scalable, offline-first foundation with the best DX and a focus on performance and best practices
+        </p>
+      </section>
+      <section
+        class="c6"
+      >
+        <h2
+          class="c8"
+        >
+          Try me!
+        </h2>
+        <form
+          class="c9"
+        >
+          <label
+            for="username"
+          >
+            Show Github repositories by
+            <span
+              class="c10"
+            >
+              @
+            </span>
+            <input
+              class="c11"
+              id="username"
+              placeholder="mxstbr"
+              type="text"
+              value=""
+            />
+          </label>
+        </form>
+      </section>
+    </div>
+  </article>
+  <footer
+    class="c12"
   >
-    <meta
-      content="A React Boilerplate application"
-      name="description"
-    />
-  </Helmet>
-  <Header />
-  <Switch>
-    <Route
-      component={[Function]}
-      exact={true}
-      path="/"
-    />
-    <Route
-      component={[Function]}
-      path="/features"
-    />
-    <Route
-      component={[Function]}
-    />
-  </Switch>
-  <Footer />
-  <GlobalStyleComponent />
-</ForwardRef(App__AppWrapper)>
+    <section>
+      This project is licensed under the MIT license.
+    </section>
+    <section>
+      <div
+        class="c13"
+      >
+        <select
+          class="c14"
+        >
+          <option
+            value="en"
+          >
+            en
+          </option>
+          <option
+            value="de"
+          >
+            de
+          </option>
+        </select>
+      </div>
+    </section>
+    <section>
+      Made with love by 
+      <a
+        class="c1"
+        href="https://twitter.com/mxstbr"
+      >
+        Max Stoiber
+      </a>
+      .
+    </section>
+  </footer>
+</div>
 `;

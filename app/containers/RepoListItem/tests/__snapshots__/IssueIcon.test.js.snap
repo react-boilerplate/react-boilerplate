@@ -1,6 +1,6 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<IssueIcon /> should match the snapshot 1`] = `
+exports[`<IssueIcon /> > should match the snapshot 1`] = `
 .c0 {
   fill: #ccc;
   margin-right: 0.25em;

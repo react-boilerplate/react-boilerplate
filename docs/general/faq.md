@@ -20,7 +20,7 @@
 
 ## Where are Babel, Prettier and ESLint configured?
 
-ESLint, Babel and Prettier all have their own config files in the root of the project. Same for Jest and stylelint.
+ESLint, Babel and Prettier all have their own config files in the root of the project. Same for Vitest and stylelint.
 
 ## Where are the files coming from when I run `npm start`?
 
@@ -97,7 +97,7 @@ To fix it on your local browser, just do the following. (Suited when you're test
 
 #### Full in-depth explanation
 
-Read more at https://github.com/NekR/offline-plugin/blob/master/docs/updates.md
+Read more at https://web.dev/articles/service-worker-lifecycle
 
 ## Local webfonts not working for development
 

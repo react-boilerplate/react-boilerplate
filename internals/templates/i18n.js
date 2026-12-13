@@ -2,21 +2,13 @@
  * i18n.js
  *
  * This will setup the i18n language files and locale data for your app.
- *
- *   IMPORTANT: This file is used by the internal build
- *   script `extract-intl`, and must use CommonJS module syntax
- *   You CANNOT use import/export in this file.
  */
 
-const { addLocaleData } = require('react-intl');
-const enLocaleData = require('react-intl/locale-data/en');
-const { DEFAULT_LOCALE } = require('./locales');
+import { DEFAULT_LOCALE } from './locales';
 
-const enTranslationMessages = require('./translations/en.json');
+import enTranslationMessages from './translations/en.json';
 
-addLocaleData(enLocaleData);
-
-const formatTranslationMessages = (locale, messages) => {
+export const formatTranslationMessages = (locale, messages) => {
   const defaultFormattedMessages =
     locale !== DEFAULT_LOCALE
       ? formatTranslationMessages(DEFAULT_LOCALE, enTranslationMessages)
@@ -31,9 +23,6 @@ const formatTranslationMessages = (locale, messages) => {
   return Object.keys(messages).reduce(flattenFormattedMessages, {});
 };
 
-const translationMessages = {
+export const translationMessages = {
   en: formatTranslationMessages('en', enTranslationMessages),
 };
-
-exports.formatTranslationMessages = formatTranslationMessages;
-exports.translationMessages = translationMessages;

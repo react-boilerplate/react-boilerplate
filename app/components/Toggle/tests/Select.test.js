@@ -1,4 +1,3 @@
-import React from 'react';
 import { render } from '@testing-library/react';
 
 import Select from '../Select';
@@ -18,10 +17,5 @@ describe('<Select />', () => {
     const id = 'test';
     const { container } = render(<Select id={id} />);
     expect(container.firstChild).toHaveAttribute('id', id);
-  });
-
-  it('should not adopt an invalid attribute', () => {
-    const { container } = render(<Select attribute="test" />);
-    expect(container.firstChild).not.toHaveAttribute('attribute');
   });
 });

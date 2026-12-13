@@ -12,6 +12,7 @@ module.exports = options => ({
     // Compile into js/build.js
     path: path.resolve(process.cwd(), 'build'),
     publicPath: '/',
+    clean: true,
 
     // Merge with env dependent settings
     ...options.output,
@@ -42,66 +43,44 @@ module.exports = options => ({
       },
       {
         test: /\.(eot|otf|ttf|woff|woff2)$/,
-        use: 'file-loader',
+        type: 'asset/resource',
       },
       {
-        test: /\.svg$/,
-        use: [
-          {
-            loader: 'svg-url-loader',
-            options: {
-              // Inline files smaller than 10 kB
-              limit: 10 * 1024,
-            },
+        // Inline images smaller than 10 kB, emit the rest as files.
+        // To optimise images add image-minimizer-webpack-plugin + sharp.
+        test: /\.(svg|jpg|jpeg|png|gif|webp|avif)$/,
+        exclude: /icon-\d+x\d+\.png$/,
+        type: 'asset',
+        parser: {
+          dataUrlCondition: {
+            maxSize: 10 * 1024,
           },
-        ],
-      },
-      {
-        test: /\.(jpg|png|gif)$/,
-        use: [
-          {
-            loader: 'url-loader',
-            options: {
-              // Inline files smaller than 10 kB
-              limit: 10 * 1024,
-            },
-          },
-          {
-            loader: 'image-webpack-loader',
-            options: {
-              mozjpeg: {
-                enabled: false,
-                // NOTE: mozjpeg is disabled as it causes errors in some Linux environments
-                // Try enabling it in your environment by switching the config to:
-                // enabled: true,
-                // progressive: true,
-              },
-              gifsicle: {
-                interlaced: false,
-              },
-              optipng: {
-                optimizationLevel: 7,
-              },
-              pngquant: {
-                quality: [0.65, 0.9],
-                speed: 4,
-              },
-            },
-          },
-        ],
-      },
-      {
-        test: /\.html$/,
-        use: 'html-loader',
+        },
       },
       {
         test: /\.(mp4|webm)$/,
-        use: {
-          loader: 'url-loader',
-          options: {
-            limit: 10000,
+        type: 'asset',
+        parser: {
+          dataUrlCondition: {
+            maxSize: 10000,
           },
         },
+      },
+      {
+        // Files that must keep their name at the root of the build
+        test: /(favicon\.ico|icon-\d+x\d+\.png)$/,
+        type: 'asset/resource',
+        generator: { filename: '[name][ext]' },
+      },
+      {
+        test: /\.htaccess$/,
+        type: 'asset/resource',
+        generator: { filename: '.htaccess' },
+      },
+      {
+        test: /manifest\.json$/,
+        type: 'asset/resource',
+        generator: { filename: 'manifest.json' },
       },
     ],
   },
@@ -116,9 +95,6 @@ module.exports = options => ({
   resolve: {
     modules: ['node_modules', 'app'],
     extensions: ['.js', '.jsx', '.react.js'],
-    alias: {
-      'react-dom': '@hot-loader/react-dom',
-    },
   },
   devtool: options.devtool,
   target: 'web', // Make web variables accessible to webpack, e.g. window

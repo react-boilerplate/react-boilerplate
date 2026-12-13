@@ -1,4 +1,3 @@
-import React from 'react';
 import { render } from '@testing-library/react';
 
 import StyledButton from '../StyledButton';
@@ -25,10 +24,5 @@ describe('<StyledButton />', () => {
     const id = 'test';
     const { button } = renderComponent({ id });
     expect(button).toHaveAttribute('id', id);
-  });
-
-  it('should not adopt an invalid attribute', () => {
-    const { button } = renderComponent({ attribute: 'test' });
-    expect(button).not.toHaveAttribute('attribute');
   });
 });

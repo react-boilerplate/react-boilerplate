@@ -6,7 +6,7 @@
  * otherwise it'll render a link with an onclick
  */
 
-import React, { Children } from 'react';
+import { Children } from 'react';
 import PropTypes from 'prop-types';
 
 import A from './A';

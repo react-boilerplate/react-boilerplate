@@ -7,12 +7,10 @@
  *
  */
 
-import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import styled from 'styled-components';
-import { Switch, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 
-import { hot } from 'react-hot-loader/root';
 import HomePage from 'containers/HomePage/Loadable';
 import FeaturePage from 'containers/FeaturePage/Loadable';
 import NotFoundPage from 'containers/NotFoundPage/Loadable';
@@ -30,7 +28,7 @@ const AppWrapper = styled.div`
   flex-direction: column;
 `;
 
-function App() {
+export default function App() {
   return (
     <AppWrapper>
       <Helmet
@@ -40,15 +38,13 @@ function App() {
         <meta name="description" content="A React Boilerplate application" />
       </Helmet>
       <Header />
-      <Switch>
-        <Route exact path="/" component={HomePage} />
-        <Route path="/features" component={FeaturePage} />
-        <Route component={NotFoundPage} />
-      </Switch>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/features" element={<FeaturePage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
       <Footer />
       <GlobalStyle />
     </AppWrapper>
   );
 }
-
-export default hot(App);

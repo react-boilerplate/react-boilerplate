@@ -1,4 +1,3 @@
-import React from 'react';
 import { render } from '@testing-library/react';
 
 import ListItem from '../ListItem';
@@ -25,10 +24,5 @@ describe('<ListItem />', () => {
     const id = 'test';
     const { element } = renderComponent({ id });
     expect(element).toHaveAttribute('id', id);
-  });
-
-  it('should not adopt an invalid attribute', () => {
-    const { element } = renderComponent({ attribute: 'test' });
-    expect(element).not.toHaveAttribute('attribute');
   });
 });

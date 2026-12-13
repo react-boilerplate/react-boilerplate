@@ -24,7 +24,7 @@ Here's a curated list of packages that you should be at least familiar with befo
 
 ### Unit Testing
 
-- [ ] [Jest](http://facebook.github.io/jest/)
+- [ ] [Vitest](https://vitest.dev)
 - [ ] [react-testing-library](https://github.com/testing-library/react-testing-library)
 
 ### Linting
@@ -66,8 +66,6 @@ You can call this area the "engine" of your app. Your source code cannot be exec
 
 - `internals/generators`: This folder has the code to scaffold out new components, containers and routes. Read [more about scaffolding](https://github.com/react-boilerplate/react-boilerplate/tree/master/docs/general#quick-scaffolding) in the docs.
 
-- `internals/mocks`: This folder contains mocks which Jest uses when testing your app, e.g. for images.
-
 The other folders are mostly for the maintainers and/or the setup, and you should absolutely never need to touch them so we are going skip them for the sake of brevity.
 
 ### `server/`
@@ -96,13 +94,12 @@ Webpack requires an entry point to your application. Think of it as a door to yo
 
 `app/app.js` is one of the biggest files of the boilerplate. It contains all the global setup to make sure your app runs smoothly. Let's break its contents down:
 
-- `react-app-polyfill` is imported to enable compatibility with many browsers and cool stuff like generator functions, Promises, etc.
-- A `history` object is created, which remembers all the browsing history for your app. This is used by the ConnectedRouter to know which pages your users visit. (Very useful for analytics, by the way.)
+- A `history` object is created, which remembers all the browsing history for your app. This is used by the router (`HistoryRouter` from `redux-first-history`) to know which pages your users visit. (Very useful for analytics, by the way.)
 - A redux `store` is instantiated.
-- `ReactDOM.render()` not only renders the [root react component](https://github.com/react-boilerplate/react-boilerplate/blob/master/app/containers/App/index.js) called `<App />`, of your application, but it renders it with `<Provider />`, `<LanguageProvider />` and `<ConnectedRouter />`.
-- Hot module replacement is set up via vanilla [Webpack HMR](https://webpack.js.org/guides/hot-module-replacement/) that makes all the reducers, injected sagas, components, containers, and i18n messages hot reloadable.
+- `createRoot(...).render()` not only renders the [root react component](https://github.com/react-boilerplate/react-boilerplate/blob/master/app/containers/App/index.js) called `<App />`, of your application, but it renders it with `<Provider />`, `<LanguageProvider />`, `<Router />` and `<HelmetProvider />`.
+- Hot module replacement is set up via [Webpack HMR](https://webpack.js.org/guides/hot-module-replacement/) and [React Fast Refresh](https://github.com/pmmmwh/react-refresh-webpack-plugin), which makes all the reducers, injected sagas, components, containers, and i18n messages hot reloadable.
 - i18n internationalization support setup.
-- Offline plugin support to make your app [offline-first](https://developers.google.com/web/fundamentals/getting-started/codelabs/offline/).
+- A service worker (emitted by `internals/webpack/ServiceWorkerPlugin.js`) is registered in production to make your app [offline-first](https://developers.google.com/web/fundamentals/getting-started/codelabs/offline/).
 
 * `<Provider />` connects your app with the redux `store`.
 * `<LanguageProvider />` provides language translation support to your app.

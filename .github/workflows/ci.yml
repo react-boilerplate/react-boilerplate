@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+    branches: [master, dev]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node internals/scripts/generate-templates-for-linting.mjs
+      - run: npm test -- --maxWorkers=4
+      - run: npm run build
+      - name: Coveralls
+        uses: coverallsapp/github-action@v2
+        if: success()
+        continue-on-error: true

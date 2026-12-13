@@ -5,14 +5,14 @@ code, functions. We run our tests and automatically verify that our functions
 do the thing we expect them to do. We assert that, given a set of inputs, our
 functions return the proper values and handle problems.
 
-This boilerplate uses the [Jest](https://github.com/facebook/jest) test
+This boilerplate uses the [Vitest](https://vitest.dev) test
 framework to run tests and make assertions. This library makes writing tests as easy as speaking - you
 `describe` a unit of your code and `expect` `it` to do the correct thing.
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [Basics](#basics)
-  - [Jest](#jest)
+  - [Vitest](#vitest)
 - [Testing Redux Applications](#testing-redux-applications)
   - [Reducers](#reducers)
     - [snapshots](#snapshots)
@@ -21,7 +21,7 @@ framework to run tests and make assertions. This library makes writing tests as 
 <!-- /TOC -->
 
 We use this glob pattern to find unit tests `app/**/*.test.js` - this tells
-Jest to run all files that end with `.test.js` anywhere within the `app`
+Vitest to run all files that end with `.test.js` anywhere within the `app`
 folder. Use this to your advantage, and put unit tests next to the files you
 want to test so relevant files stay together!
 
@@ -44,12 +44,12 @@ export function add(x, y) {
 > The `export` makes our function available as a module, which we can `import` and use
 > in other files. Continue below to see what that looks like.
 
-### Jest
+### Vitest
 
-Jest is our unit testing framework. Its API, which we write tests with, is
+Vitest is our unit testing framework. Its API, which we write tests with, is
 speech like and easy to use.
 
-> Note: The official documentation for Jest can be found [here](https://facebook.github.io/jest/).
+> Note: The official documentation for Vitest can be found [here](https://vitest.dev/).
 
 We're going to add a second file called `add.test.js` with our unit tests
 inside.
@@ -71,7 +71,7 @@ describe('add()', () => {});
 > Note: `(arg1, arg2) => { }` is ES6 notation for anonymous functions, i.e. is
 > the same thing as `function(arg1, arg2) { }`
 
-Third, we tell Jest what `it` (our function) should do:
+Third, we tell Vitest what `it` (our function) should do:
 
 ```javascript
 describe('add()', () => {
@@ -109,7 +109,7 @@ it("doesn't add the third number", () => {
 > and somebody broke something in the add function. What would this test
 > actually... test?
 
-Should our function work, Jest will show this output when running the tests:
+Should our function work, Vitest will show this output when running the tests:
 
 ```
 add()
@@ -261,11 +261,11 @@ describe('NavBarReducer', () => {
 This works, but we have one problem: We also have to explicitly write the initial state itself. When
 somebody changes the initial state, they will also have to manually update this code to directly reflect it.
 
-Instead, we can leverage Jest's new snapshots feature.
+Instead, we can leverage Vitest's snapshots feature.
 
 #### Snapshots
 
-Jest has the ability to store serialized snapshots of most basic types of information (objects, arrays, etc). It then compares the stored version when later tests are run, to find any unexpected mismatches.
+Vitest has the ability to store serialized snapshots of most basic types of information (objects, arrays, etc). It then compares the stored version when later tests are run, to find any unexpected mismatches.
 
 We can write the test like
 
@@ -279,9 +279,9 @@ describe('NavBarReducer', () => {
 });
 ```
 
-Jest is now the one responsible for tracking the definition of the initial state. When somebody changes it in the future, Jest will warn that the snapshot doesn't match and then allow them to update the snapshot with a single command. No more manual updates!
+Vitest is now the one responsible for tracking the definition of the initial state. When somebody changes it in the future, Vitest will warn that the snapshot doesn't match and then allow them to update the snapshot with a single command. No more manual updates!
 
-For more details on Jest snapshots, please view [Kent Dodd's feature video](https://egghead.io/lessons/javascript-use-jest-s-snapshot-testing-feature).
+For more details on snapshots, see the [Vitest snapshot guide](https://vitest.dev/guide/snapshot).
 
 This is how our finished reducer test might look like:
 
@@ -343,7 +343,7 @@ it('should return the correct constant', () => {
 });
 ```
 
-If our `toggleNav` action works correctly, this is the output Jest will show us:
+If our `toggleNav` action works correctly, this is the output Vitest will show us:
 
 ```
 NavBar actions

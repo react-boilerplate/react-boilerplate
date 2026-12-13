@@ -7,7 +7,7 @@
  *
  */
 
-import produce from 'immer';
+import { produce } from 'immer';
 import { LOAD_REPOS_SUCCESS, LOAD_REPOS, LOAD_REPOS_ERROR } from './constants';
 
 // The initial state of the App
@@ -20,7 +20,6 @@ export const initialState = {
   },
 };
 
-/* eslint-disable default-case, no-param-reassign */
 const appReducer = produce((draft, action) => {
   switch (action.type) {
     case LOAD_REPOS:

@@ -1,9 +1,8 @@
-import produce from 'immer';
+import { produce } from 'immer';
 
 import homeReducer from '../reducer';
 import { changeUsername } from '../actions';
 
-/* eslint-disable default-case, no-param-reassign */
 describe('homeReducer', () => {
   let state;
   beforeEach(() => {

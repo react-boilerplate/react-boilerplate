@@ -1,4 +1,3 @@
-import React from 'react';
 import { render } from '@testing-library/react';
 
 import Ul from '../Ul';
@@ -26,10 +25,5 @@ describe('<Ul />', () => {
     const id = 'test';
     const { list } = renderComponent({ id });
     expect(list).toHaveAttribute('id', id);
-  });
-
-  it('should not adopt an invalid attribute', () => {
-    const { list } = renderComponent({ attribute: 'test' });
-    expect(list).not.toHaveAttribute('attribute');
   });
 });

@@ -6,7 +6,6 @@
  *
  */
 
-import React from 'react';
 import { render } from '@testing-library/react';
 {{#if wantMessages}}
 import { IntlProvider } from 'react-intl';
@@ -27,7 +26,7 @@ describe('<{{ properCase name }} />', () => {
   });
 
   it('Expect to not log errors in console', () => {
-    const spy = jest.spyOn(global.console, 'error');
+    const spy = vi.spyOn(global.console, 'error');
 {{#if wantMessages}}
     render(
       <Provider store={store}>
@@ -53,7 +52,7 @@ describe('<{{ properCase name }} />', () => {
   /**
    * Unskip this test to use it
    *
-   * @see {@link https://jestjs.io/docs/en/api#testskipname-fn}
+   * @see {@link https://vitest.dev/api/#test-skip}
    */
   it.skip('Should render and match the snapshot', () => {
 {{#if wantMessages}}

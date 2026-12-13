@@ -1,52 +1,74 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<HomePage /> should render and match the snapshot 1`] = `
+exports[`<HomePage /> > should render and match the snapshot 1`] = `
+.c2 {
+  font-size: 1.5em;
+}
+
+.c4 {
+  color: black;
+  margin-left: 0.4em;
+}
+
+.c0 {
+  margin: 3em auto;
+}
+
+.c0:first-child {
+  margin-top: 0;
+}
+
+.c1 {
+  text-align: center;
+}
+
+.c3 {
+  margin-bottom: 1em;
+}
+
+.c5 {
+  outline: none;
+  border: none;
+  border-bottom: 1px dotted #999;
+  background-color: transparent;
+}
+
 <article>
   <div>
     <section
-      class="Section-sc-1eulrsm-0 CenteredSection-sc-6zy0wx-0 imGCbL"
+      class="c0 c1"
     >
       <h2
-        class="H2-egphza-0 HsCXl"
+        class="c2"
       >
-        <span>
-          Start your next react project in seconds
-        </span>
+        Start your next react project in seconds
       </h2>
       <p>
-        <span>
-          A highly scalable, offline-first foundation with the best DX and a focus on performance and best practices
-        </span>
+        A highly scalable, offline-first foundation with the best DX and a focus on performance and best practices
       </p>
     </section>
     <section
-      class="Section-sc-1eulrsm-0 eTEsZl"
+      class="c0"
     >
       <h2
-        class="H2-egphza-0 HsCXl"
+        class="c2"
       >
-        <span>
-          Try me!
-        </span>
+        Try me!
       </h2>
       <form
-        class="Form-dmhz4x-0 ZClLh"
+        class="c3"
       >
         <label
           for="username"
         >
-          <span>
-            Show Github repositories by
-          </span>
+          Show Github repositories by
           <span
-            class="AtPrefix-sc-1suuq8o-0 fvrDQr"
+            class="c4"
           >
-            <span>
-              @
-            </span>
+            @
           </span>
           <input
-            class="Input-sc-19rkjmi-0 gyJaEd"
+            class="c5"
             id="username"
             placeholder="mxstbr"
             type="text"

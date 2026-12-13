@@ -1,10 +1,10 @@
-const chalk = require('chalk');
+const { styleText } = require('node:util');
 
 /**
  * Adds mark cross symbol
  */
 function addXMark(callback) {
-  process.stdout.write(chalk.red(' ✘'));
+  process.stdout.write(styleText('red', ' ✘'));
   if (callback) callback();
 }
 

@@ -1,0 +1,16 @@
+{
+  "name": "React Boilerplate",
+  "short_name": "React BP",
+  "description": "My React Boilerplate-based project!",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fafafa",
+  "theme_color": "#b1624d",
+  "icons": [
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

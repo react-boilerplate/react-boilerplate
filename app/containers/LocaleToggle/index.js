@@ -4,7 +4,6 @@
  *
  */
 
-import React from 'react';
 import { createSelector } from 'reselect';
 import { useSelector, useDispatch } from 'react-redux';
 

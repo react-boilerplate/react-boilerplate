@@ -56,25 +56,33 @@ function HomePage() {
 
 _Note: This is a [state**ful** ("smart") component](../js/README.md#architecture-components-and-containers)!_
 
-When rendered normally with the standard `ReactDOM.render` function, this will
+When rendered normally with the standard `createRoot().render` function, this will
 be the HTML output
 (_Comments added in parallel to compare structures in HTML from JSX source_):
 
 ```html
-<button>                           <!-- <Button>             -->
-  <i class="fa fa-checkmark"></i>  <!--   <CheckmarkIcon />  -->
-  Click Me!                        <!--   { props.children } -->
-</button>                          <!-- </Button>            -->
+<button>
+  <!-- <Button>             -->
+  <i class="fa fa-checkmark"></i>
+  <!--   <CheckmarkIcon />  -->
+  Click Me!
+  <!--   { props.children } -->
+</button>
+<!-- </Button>            -->
 ```
 
 Conversely, when rendered with the shallow renderer, we'll get a String
 containing this "HTML":
 
 ```html
-<button>              <!-- <Button>             -->
-  <CheckmarkIcon />   <!--   NOT RENDERED!      -->
-  Click Me!           <!--   { props.children } -->
-</button>             <!-- </Button>            -->
+<button>
+  <!-- <Button>             -->
+  <CheckmarkIcon />
+  <!--   NOT RENDERED!      -->
+  Click Me!
+  <!--   { props.children } -->
+</button>
+<!-- </Button>            -->
 ```
 
 If we test our `Button` with the normal renderer and there's a problem
@@ -114,7 +122,7 @@ describe('<Button />', () => {
 Let's start by ensuring that it renders our component and no changes happened to it since the last time it was
 successfully tested.
 
-We will do so by rendering it and creating a _[snapshot](https://jestjs.io/docs/en/snapshot-testing)_
+We will do so by rendering it and creating a _[snapshot](https://vitest.dev/guide/snapshot)_
 which can be compared with a previously committed snapshot. If no snapshot exists, a new one is created.
 
 For this, we first call `render`. This will render our `<Button />` component into a _container_, by default a
@@ -145,13 +153,13 @@ changed.
 
 Onwards to our last and most advanced test: checking that our `<Button />` handles clicks correctly.
 
-We'll use a [mock function](https://jestjs.io/docs/en/mock-functions) for this. A mock function is a function that
+We'll use a [mock function](https://vitest.dev/guide/mocking) for this. A mock function is a function that
 keeps track of _if_, _how often_, and _with what arguments_ it has been called. We pass this function as the `onClick` handler to our component,
 simulate a click and, lastly, check that our mock function was called:
 
 ```javascript
 it('handles clicks', () => {
-  const onClickSpy = jest.fn();
+  const onClickSpy = vi.fn();
   const text = 'Click me!';
   const { getByText } = render(<Button onClick={onClickSpy}>{text}</Button>);
 
@@ -176,10 +184,10 @@ describe('<Button />', () => {
   });
 
   it('handles clicks', () => {
-    const onClickSpy = jest.fn();
+    const onClickSpy = vi.fn();
     const text = 'Click me!';
     const { getByText } = render(<Button onClick={onClickSpy}>{text}</Button>);
-  
+
     fireEvent.click(getByText(text));
     expect(onClickSpy).toHaveBeenCalledTimes(1);
   });

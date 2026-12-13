@@ -99,7 +99,7 @@ npm test
 Tests your application with the unit tests specified in the `**/tests/*.js` files
 throughout the application.  
 All the `test` commands allow an optional `-- [string]` argument to filter
-the tests run by Jest. Useful if you need to run a specific test only.
+the tests run by Vitest. Useful if you need to run a specific test only.
 
 ```Shell
 # Run only the Button component tests
@@ -120,7 +120,8 @@ Watches changes to your application and re-runs tests whenever a file changes.
 npm run start:tunnel
 ```
 
-Starts the development server and tunnels it with `ngrok`, making the website
+Starts the development server and tunnels it with `ngrok` (requires a free ngrok
+account: set `NGROK_AUTHTOKEN` in your environment), making the website
 available worldwide. Useful for testing on different devices in different locations!
 
 ### Dependency size test

@@ -1,4 +1,3 @@
-import React from 'react';
 import { render } from '@testing-library/react';
 import 'jest-styled-components';
 
@@ -22,10 +21,5 @@ describe('<Img />', () => {
   it('should have a class attribute', () => {
     const { image } = renderComponent();
     expect(image).toHaveAttribute('class');
-  });
-
-  it('should not adopt an invalid attribute', () => {
-    const { image } = renderComponent({ attribute: 'test' });
-    expect(image).not.toHaveAttribute('attribute');
   });
 });

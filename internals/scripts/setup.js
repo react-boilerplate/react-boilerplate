@@ -4,8 +4,8 @@ const { exec } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const readline = require('readline');
-const compareVersions = require('compare-versions');
-const chalk = require('chalk');
+const { compareVersions } = require('compare-versions');
+const { styleText } = require('node:util');
 
 const animateProgress = require('./helpers/progress');
 const addCheckMark = require('./helpers/checkmark');
@@ -22,9 +22,6 @@ const {
   checkIfRepositoryIsAClone,
   removeGitRepository,
 } = require('./helpers/git-utils');
-
-process.stdin.resume();
-process.stdin.setEncoding('utf8');
 
 process.stdout.write('\n');
 let interval = -1;
@@ -47,19 +44,26 @@ function deleteFileInCurrentDir(file) {
  */
 function askUserIfWeShouldRemoveRepo() {
   return new Promise(resolve => {
-    process.stdout.write(
+    const rl = readline.createInterface({
+      input: process.stdin,
+      output: process.stdout,
+    });
+    let answered = false;
+    rl.question(
       '\nDo you want to delete the current git repository and create a new one? [Y/n] ',
+      input => {
+        answered = true;
+        rl.close();
+        resolve((input.trim().toLowerCase() || 'y') === 'y');
+      },
     );
-    process.stdin.resume();
-    process.stdin.on('data', pData => {
-      const answer =
-        pData
-          .toString()
-          .trim()
-          .toLowerCase() || 'y';
-
-      /* eslint-disable-next-line no-unused-expressions */
-      answer === 'y' ? resolve(true) : resolve(false);
+    // No terminal to answer on (CI, piped input that already ended):
+    // keep the existing repository instead of exiting silently
+    rl.on('close', () => {
+      if (!answered) {
+        process.stdout.write('\nNo answer received, keeping the repository.\n');
+        resolve(false);
+      }
     });
   });
 }
@@ -184,7 +188,7 @@ function reportError(error) {
 
   if (error) {
     process.stdout.write('\n\n');
-    addXMark(() => process.stderr.write(chalk.red(` ${error}\n`)));
+    addXMark(() => process.stderr.write(styleText('red', ` ${error}\n`)));
     process.exit(1);
   }
 }
@@ -194,7 +198,7 @@ function reportError(error) {
  */
 function endProcess() {
   clearInterval(interval);
-  process.stdout.write(chalk.blue('\n\nDone!\n'));
+  process.stdout.write(styleText('blue', '\n\nDone!\n'));
   process.exit(0);
 }
 

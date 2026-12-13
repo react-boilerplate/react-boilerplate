@@ -1,34 +1,23 @@
-module.exports = {
-  presets: [
-    [
-      '@babel/preset-env',
-      {
-        modules: false,
-      },
+// Babel compiles the app for webpack only; tests are transformed by Vitest.
+module.exports = api => {
+  const env = api.env();
+  return {
+    presets: [
+      ['@babel/preset-env', { modules: false }],
+      ['@babel/preset-react', { runtime: 'automatic' }],
     ],
-    '@babel/preset-react',
-  ],
-  plugins: [
-    'react-hot-loader/babel',
-    'styled-components',
-    '@babel/plugin-proposal-class-properties',
-    '@babel/plugin-syntax-dynamic-import',
-  ],
-  env: {
-    production: {
-      only: ['app'],
-      plugins: [
-        'lodash',
-        'transform-react-remove-prop-types',
-        '@babel/plugin-transform-react-inline-elements',
-        '@babel/plugin-transform-react-constant-elements',
-      ],
+    plugins: [
+      'styled-components',
+      ...(env === 'development' ? ['react-refresh/babel'] : []),
+    ],
+    env: {
+      production: {
+        only: ['app'],
+        plugins: [
+          'transform-react-remove-prop-types',
+          '@babel/plugin-transform-react-constant-elements',
+        ],
+      },
     },
-    test: {
-      plugins: [
-        '@babel/plugin-transform-modules-commonjs',
-        'dynamic-import-node',
-      ],
-    },
-  },
+  };
 };

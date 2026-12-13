@@ -1,5 +1,4 @@
-import React from 'react';
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 import { IntlProvider } from 'react-intl';
 import { Provider } from 'react-redux';
 
@@ -14,16 +13,13 @@ describe('<Footer />', () => {
   });
 
   it('should render and match the snapshot', () => {
-    const renderedComponent = renderer
-      .create(
-        <Provider store={store}>
-          <IntlProvider locale="en">
-            <Footer />
-          </IntlProvider>
-        </Provider>,
-      )
-      .toJSON();
-
-    expect(renderedComponent).toMatchSnapshot();
+    const { container } = render(
+      <Provider store={store}>
+        <IntlProvider locale="en">
+          <Footer />
+        </IntlProvider>
+      </Provider>,
+    );
+    expect(container.firstChild).toMatchSnapshot();
   });
 });

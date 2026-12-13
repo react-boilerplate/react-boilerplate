@@ -45,10 +45,9 @@ These selectors can then either be used directly in our containers via react-red
 `useSelector` or be nested with `createSelector` once again:
 
 ```javascript
-const mySelector = createSelector(
-  myComplexSelector,
-  myNestedState => ({ data: myNestedState }),
-);
+const mySelector = createSelector(myComplexSelector, myNestedState => ({
+  data: myNestedState,
+}));
 
 function MyContainer() {
   const { data } = useSelector(mySelector);

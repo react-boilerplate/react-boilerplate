@@ -1,0 +1,13 @@
+# Git hooks run with whatever Node.js is first on PATH, which is often not the
+# version this project needs. Switch to the one in .nvmrc when a version
+# manager is installed, then verify before linting.
+if [ -s "${NVM_DIR:-$HOME/.nvm}/nvm.sh" ]; then
+  . "${NVM_DIR:-$HOME/.nvm}/nvm.sh" >/dev/null 2>&1
+  nvm use >/dev/null 2>&1 || true
+elif command -v fnm >/dev/null 2>&1; then
+  eval "$(fnm env)" >/dev/null 2>&1
+  fnm use --silent-if-unchanged >/dev/null 2>&1 || true
+fi
+
+node internals/scripts/check-node.js || exit 1
+npx lint-staged

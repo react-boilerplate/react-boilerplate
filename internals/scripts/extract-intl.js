@@ -1,32 +1,23 @@
 /* eslint-disable no-restricted-syntax */
 /**
- * This script will extract the internationalization messages from all components
- * and package them in the translation json files in the translations file.
+ * This script extracts the internationalization messages from all components
+ * (via @formatjs/cli) and packages them in the translation json files in the
+ * translations folder. Existing translations are preserved; new message ids
+ * receive their defaultMessage for the default locale and '' otherwise.
  */
 
-require('shelljs/global');
-
 const fs = require('fs');
-const nodeGlob = require('glob');
-const { transform } = require('@babel/core');
-const get = require('lodash/get');
+const os = require('os');
+const path = require('path');
+const { execFileSync } = require('child_process');
 
 const animateProgress = require('./helpers/progress');
 const addCheckmark = require('./helpers/checkmark');
 
 const { appLocales, DEFAULT_LOCALE } = require('../../app/locales');
 
-const babel = require('../../babel.config.js');
-const { presets } = babel;
-let plugins = babel.plugins || [];
-
-plugins.push('react-intl');
-
-// NOTE: styled-components plugin is filtered out as it creates errors when used with transform
-plugins = plugins.filter(p => p !== 'styled-components');
-
 // Glob to match all js files except test files
-const FILES_TO_PARSE = 'app/**/!(*.test).js';
+const FILES_TO_PARSE = 'app/**/!(*.test).{js,jsx}';
 
 const newLine = () => process.stdout.write('\n');
 
@@ -45,38 +36,17 @@ const task = message => {
   };
 };
 
-// Wrap async functions below into a promise
-const glob = pattern =>
-  new Promise((resolve, reject) => {
-    nodeGlob(pattern, (error, value) =>
-      error ? reject(error) : resolve(value),
-    );
-  });
-
-const readFile = fileName =>
-  new Promise((resolve, reject) => {
-    fs.readFile(fileName, 'utf8', (error, value) =>
-      error ? reject(error) : resolve(value),
-    );
-  });
-
 // Store existing translations into memory
-const oldLocaleMappings = [];
-const localeMappings = [];
-
-// Loop to run once per locale
+const oldLocaleMappings = {};
+const localeMappings = {};
 for (const locale of appLocales) {
   oldLocaleMappings[locale] = {};
   localeMappings[locale] = {};
-  // File to store translation messages into
   const translationFileName = `app/translations/${locale}.json`;
   try {
-    // Parse the old translation message JSON files
-    const messages = JSON.parse(fs.readFileSync(translationFileName));
-    const messageKeys = Object.keys(messages);
-    for (const messageKey of messageKeys) {
-      oldLocaleMappings[locale][messageKey] = messages[messageKey];
-    }
+    oldLocaleMappings[locale] = JSON.parse(
+      fs.readFileSync(translationFileName, 'utf8'),
+    );
   } catch (error) {
     if (error.code !== 'ENOENT') {
       process.stderr.write(
@@ -87,75 +57,45 @@ for (const locale of appLocales) {
   }
 }
 
-const extractFromFile = async filename => {
-  try {
-    const code = await readFile(filename);
+const extractDone = task('Run extraction on all files');
+const extractedFile = path.join(os.tmpdir(), `rb-messages-${process.pid}.json`);
+execFileSync(
+  path.join(process.cwd(), 'node_modules', '.bin', 'formatjs'),
+  ['extract', FILES_TO_PARSE, '--format', 'simple', '--out-file', extractedFile],
+  { stdio: ['ignore', 'ignore', 'inherit'] },
+);
+const messages = JSON.parse(fs.readFileSync(extractedFile, 'utf8'));
+fs.unlinkSync(extractedFile);
+extractDone();
 
-    const output = await transform(code, { filename, presets, plugins });
-    const messages = get(output, 'metadata.react-intl.messages', []);
-
-    for (const message of messages) {
-      for (const locale of appLocales) {
-        const oldLocaleMapping = oldLocaleMappings[locale][message.id];
-        // Merge old translations into the babel extracted instances where react-intl is used
-        const newMsg = locale === DEFAULT_LOCALE ? message.defaultMessage : '';
-        localeMappings[locale][message.id] = oldLocaleMapping || newMsg;
-      }
-    }
-  } catch (error) {
-    process.stderr.write(`\nError transforming file: ${filename}\n${error}\n`);
+for (const [id, defaultMessage] of Object.entries(messages)) {
+  for (const locale of appLocales) {
+    const oldLocaleMapping = oldLocaleMappings[locale][id];
+    const newMsg = locale === DEFAULT_LOCALE ? defaultMessage : '';
+    localeMappings[locale][id] = oldLocaleMapping || newMsg;
   }
-};
+}
 
-const memoryTask = glob(FILES_TO_PARSE);
-const memoryTaskDone = task('Storing language files in memory');
-
-memoryTask.then(files => {
-  memoryTaskDone();
-
-  const extractTask = Promise.all(
-    files.map(fileName => extractFromFile(fileName)),
+fs.mkdirSync('app/translations', { recursive: true });
+for (const locale of appLocales) {
+  const translationFileName = `app/translations/${locale}.json`;
+  const localeTaskDone = task(
+    `Writing translation messages for ${locale} to: ${translationFileName}`,
   );
-  const extractTaskDone = task('Run extraction on all files');
-  // Run extraction on all files that match the glob on line 16
-  extractTask.then(() => {
-    extractTaskDone();
-
-    // Make the directory if it doesn't exist, especially for first run
-    mkdir('-p', 'app/translations'); // eslint-disable-line
-
-    let localeTaskDone;
-    let translationFileName;
-
-    for (const locale of appLocales) {
-      translationFileName = `app/translations/${locale}.json`;
-      localeTaskDone = task(
-        `Writing translation messages for ${locale} to: ${translationFileName}`,
-      );
-
-      // Sort the translation JSON file so that git diffing is easier
-      // Otherwise the translation messages will jump around every time we extract
-      const messages = {};
-      Object.keys(localeMappings[locale])
-        .sort()
-        .forEach(key => {
-          messages[key] = localeMappings[locale][key];
-        });
-
-      // Write to file the JSON representation of the translation messages
-      const prettified = `${JSON.stringify(messages, null, 2)}\n`;
-
-      try {
-        fs.writeFileSync(translationFileName, prettified);
-        localeTaskDone();
-      } catch (error) {
-        localeTaskDone(
-          `There was an error saving this translation file: ${translationFileName}
-          \n${error}`,
-        );
-      }
-    }
-
-    process.exit();
-  });
-});
+  const sorted = {};
+  Object.keys(localeMappings[locale])
+    .sort()
+    .forEach(key => {
+      sorted[key] = localeMappings[locale][key];
+    });
+  try {
+    fs.writeFileSync(translationFileName, `${JSON.stringify(sorted, null, 2)}\n`);
+    localeTaskDone();
+  } catch (error) {
+    localeTaskDone(
+      `There was an error saving this translation file: ${translationFileName}
+      \n${error}`,
+    );
+  }
+}
+process.exit();

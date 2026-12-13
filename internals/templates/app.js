@@ -5,15 +5,12 @@
  * code.
  */
 
-import 'react-app-polyfill/ie11';
-import 'react-app-polyfill/stable';
-
-import React from 'react';
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import PropTypes from 'prop-types';
 import { Provider } from 'react-redux';
-import { ConnectedRouter } from 'connected-react-router';
-import history from 'utils/history';
+import { HistoryRouter as Router } from 'redux-first-history/rr6';
+import { HelmetProvider } from 'react-helmet-async';
+import { createReduxHistory } from 'utils/history';
 import 'sanitize.css/sanitize.css';
 
 // Import root app
@@ -22,13 +19,14 @@ import App from 'containers/App';
 // Import Language Provider
 import LanguageProvider from 'containers/LanguageProvider';
 
-// Load the favicon and the .htaccess file
+// Load the favicon, the manifest.json file and the .htaccess file
 /* eslint-disable import/no-unresolved */
-import '!file-loader?name=[name].[ext]!./images/favicon.ico';
-import 'file-loader?name=.htaccess!./.htaccess';
+import './images/favicon.ico';
+import './images/icon-512x512.png';
+import './manifest.json';
+import './.htaccess';
 /* eslint-enable import/no-unresolved */
 
-import { HelmetProvider } from 'react-helmet-async';
 import configureStore from './configureStore';
 
 // Import i18n messages
@@ -36,17 +34,19 @@ import { translationMessages } from './i18n';
 
 // Create redux store with history
 const initialState = {};
-const store = configureStore(initialState, history);
+const store = configureStore(initialState);
+const history = createReduxHistory(store);
 const MOUNT_NODE = document.getElementById('app');
+const root = createRoot(MOUNT_NODE);
 
 const ConnectedApp = props => (
   <Provider store={store}>
     <LanguageProvider messages={props.messages}>
-      <ConnectedRouter history={history}>
+      <Router history={history}>
         <HelmetProvider>
           <App />
         </HelmetProvider>
-      </ConnectedRouter>
+      </Router>
     </LanguageProvider>
   </Provider>
 );
@@ -56,7 +56,7 @@ ConnectedApp.propTypes = {
 };
 
 const render = messages => {
-  ReactDOM.render(<ConnectedApp messages={messages} />, MOUNT_NODE);
+  root.render(<ConnectedApp messages={messages} />);
 };
 
 if (module.hot) {
@@ -64,28 +64,19 @@ if (module.hot) {
   // modules.hot.accept does not accept dynamic dependencies,
   // have to be constants at compile-time
   module.hot.accept(['./i18n'], () => {
-    ReactDOM.unmountComponentAtNode(MOUNT_NODE);
     render(translationMessages);
   });
 }
 
-// Chunked polyfill for browsers without Intl support
-if (!window.Intl) {
-  new Promise(resolve => {
-    resolve(import('intl'));
-  })
-    .then(() => Promise.all([import('intl/locale-data/jsonp/en.js')]))
-    .then(() => render(translationMessages))
-    .catch(err => {
-      throw err;
-    });
-} else {
-  render(translationMessages);
-}
+render(translationMessages);
 
-// Install ServiceWorker and AppCache in the end since
-// it's not most important operation and if main code fails,
+// Register the service worker (emitted by internals/webpack/ServiceWorkerPlugin) last,
+// since it's not the most important operation and if main code fails,
 // we do not want it installed
-if (process.env.NODE_ENV === 'production') {
-  require('offline-plugin/runtime').install(); // eslint-disable-line global-require
+if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    // Offline support is an enhancement: ignore browsers or contexts
+    // (private windows, embedded webviews) that refuse the registration
+    navigator.serviceWorker.register('/service-worker.js').catch(() => {});
+  });
 }

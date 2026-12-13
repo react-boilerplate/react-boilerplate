@@ -7,7 +7,7 @@
  *
  */
 
-import produce from 'immer';
+import { produce } from 'immer';
 import { CHANGE_USERNAME } from './constants';
 
 // The initial state of the App
@@ -15,7 +15,6 @@ export const initialState = {
   username: '',
 };
 
-/* eslint-disable default-case, no-param-reassign */
 const homeReducer = produce((draft, action) => {
   switch (action.type) {
     case CHANGE_USERNAME:

@@ -1,86 +1,448 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`<ReposList /> should render the loading indicator when its loading 1`] = `
+exports[`<ReposList /> > should render the loading indicator when its loading 1`] = `
+.c1 {
+  list-style: none;
+  margin: 0;
+  width: 100%;
+  max-height: 30em;
+  overflow-y: auto;
+  padding: 0 1em;
+}
+
+.c0 {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.c3 {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.c3::before {
+  content: '';
+  display: block;
+  margin: 0 auto;
+  width: 15%;
+  height: 15%;
+  background-color: #999;
+  border-radius: 100%;
+  animation: k0 1.2s infinite ease-in-out both;
+}
+
+.c4 {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: rotate(30deg);
+}
+
+.c4::before {
+  content: '';
+  display: block;
+  margin: 0 auto;
+  width: 15%;
+  height: 15%;
+  background-color: #999;
+  border-radius: 100%;
+  animation: k0 1.2s infinite ease-in-out both;
+  animation-delay: -1.1s;
+}
+
+.c5 {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: rotate(60deg);
+}
+
+.c5::before {
+  content: '';
+  display: block;
+  margin: 0 auto;
+  width: 15%;
+  height: 15%;
+  background-color: #999;
+  border-radius: 100%;
+  animation: k0 1.2s infinite ease-in-out both;
+  animation-delay: -1s;
+}
+
+.c6 {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: rotate(90deg);
+}
+
+.c6::before {
+  content: '';
+  display: block;
+  margin: 0 auto;
+  width: 15%;
+  height: 15%;
+  background-color: #999;
+  border-radius: 100%;
+  animation: k0 1.2s infinite ease-in-out both;
+  animation-delay: -0.9s;
+}
+
+.c7 {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: rotate(120deg);
+}
+
+.c7::before {
+  content: '';
+  display: block;
+  margin: 0 auto;
+  width: 15%;
+  height: 15%;
+  background-color: #999;
+  border-radius: 100%;
+  animation: k0 1.2s infinite ease-in-out both;
+  animation-delay: -0.8s;
+}
+
+.c8 {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: rotate(150deg);
+}
+
+.c8::before {
+  content: '';
+  display: block;
+  margin: 0 auto;
+  width: 15%;
+  height: 15%;
+  background-color: #999;
+  border-radius: 100%;
+  animation: k0 1.2s infinite ease-in-out both;
+  animation-delay: -0.7s;
+}
+
+.c9 {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: rotate(180deg);
+}
+
+.c9::before {
+  content: '';
+  display: block;
+  margin: 0 auto;
+  width: 15%;
+  height: 15%;
+  background-color: #999;
+  border-radius: 100%;
+  animation: k0 1.2s infinite ease-in-out both;
+  animation-delay: -0.6s;
+}
+
+.c10 {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: rotate(210deg);
+}
+
+.c10::before {
+  content: '';
+  display: block;
+  margin: 0 auto;
+  width: 15%;
+  height: 15%;
+  background-color: #999;
+  border-radius: 100%;
+  animation: k0 1.2s infinite ease-in-out both;
+  animation-delay: -0.5s;
+}
+
+.c11 {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: rotate(240deg);
+}
+
+.c11::before {
+  content: '';
+  display: block;
+  margin: 0 auto;
+  width: 15%;
+  height: 15%;
+  background-color: #999;
+  border-radius: 100%;
+  animation: k0 1.2s infinite ease-in-out both;
+  animation-delay: -0.4s;
+}
+
+.c12 {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: rotate(270deg);
+}
+
+.c12::before {
+  content: '';
+  display: block;
+  margin: 0 auto;
+  width: 15%;
+  height: 15%;
+  background-color: #999;
+  border-radius: 100%;
+  animation: k0 1.2s infinite ease-in-out both;
+  animation-delay: -0.3s;
+}
+
+.c13 {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: rotate(300deg);
+}
+
+.c13::before {
+  content: '';
+  display: block;
+  margin: 0 auto;
+  width: 15%;
+  height: 15%;
+  background-color: #999;
+  border-radius: 100%;
+  animation: k0 1.2s infinite ease-in-out both;
+  animation-delay: -0.2s;
+}
+
+.c14 {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform: rotate(330deg);
+}
+
+.c14::before {
+  content: '';
+  display: block;
+  margin: 0 auto;
+  width: 15%;
+  height: 15%;
+  background-color: #999;
+  border-radius: 100%;
+  animation: k0 1.2s infinite ease-in-out both;
+  animation-delay: -0.1s;
+}
+
+.c2 {
+  margin: 2em auto;
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+@keyframes k0 {
+  0%, 39%, 100% {
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
 <div
-  class="Wrapper-sc-1umgotm-0 laCwDT"
+  class="c0"
 >
   <ul
-    class="Ul-mwnq6h-0 jcxXFy"
+    class="c1"
   >
     <div
-      class="Wrapper-sc-12uw37d-0 bTWIVF"
+      class="c2"
     >
       <div
-        class="Circle__CirclePrimitive-ww56dy-0 enQIMS"
+        class="c3"
       />
       <div
-        class="Circle__CirclePrimitive-ww56dy-0 jCxmwS"
+        class="c4"
       />
       <div
-        class="Circle__CirclePrimitive-ww56dy-0 dyFXB"
+        class="c5"
       />
       <div
-        class="Circle__CirclePrimitive-ww56dy-0 ikwUeP"
+        class="c6"
       />
       <div
-        class="Circle__CirclePrimitive-ww56dy-0 hwlQRz"
+        class="c7"
       />
       <div
-        class="Circle__CirclePrimitive-ww56dy-0 jjXxyb"
+        class="c8"
       />
       <div
-        class="Circle__CirclePrimitive-ww56dy-0 jVExkJ"
+        class="c9"
       />
       <div
-        class="Circle__CirclePrimitive-ww56dy-0 haCVIz"
+        class="c10"
       />
       <div
-        class="Circle__CirclePrimitive-ww56dy-0 ghhiLZ"
+        class="c11"
       />
       <div
-        class="Circle__CirclePrimitive-ww56dy-0 bCbqdt"
+        class="c12"
       />
       <div
-        class="Circle__CirclePrimitive-ww56dy-0 hZPQMA"
+        class="c13"
       />
       <div
-        class="Circle__CirclePrimitive-ww56dy-0 fsGOmP"
+        class="c14"
       />
     </div>
   </ul>
 </div>
 `;
 
-exports[`<ReposList /> should render the repositories if loading was successful 1`] = `
+exports[`<ReposList /> > should render the repositories if loading was successful 1`] = `
+.c1 {
+  list-style: none;
+  margin: 0;
+  width: 100%;
+  max-height: 30em;
+  overflow-y: auto;
+  padding: 0 1em;
+}
+
+.c0 {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.c3 {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+}
+
+.c2 {
+  width: 100%;
+  height: 3em;
+  display: flex;
+  align-items: center;
+  position: relative;
+  border-top: 1px solid #eee;
+}
+
+.c2:first-child {
+  border-top: none;
+}
+
+.c8 {
+  fill: #ccc;
+  margin-right: 0.25em;
+}
+
+.c5 {
+  color: #41addd;
+}
+
+.c5:hover {
+  color: #6cc0e5;
+}
+
+.c7 {
+  height: 100%;
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.c6 {
+  height: 100%;
+  color: black;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.c4 {
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
 <div
-  class="Wrapper-sc-1umgotm-0 laCwDT"
+  class="c0"
 >
   <ul
-    class="Ul-mwnq6h-0 jcxXFy"
+    class="c1"
   >
     <li
-      class="Wrapper-euo0oy-0 jLvxtc"
+      class="c2"
     >
       <div
-        class="Item-sc-3y9mie-0 fKXSkT"
+        class="c3"
       >
         <div
-          class="Wrapper-sc-17s0rao-0 dlZQhZ"
+          class="c4"
         >
           <a
-            class="A-br8h0y-0 RepoLink-pvpwpn-0 eEveIZ"
+            class="c5 c6"
             href="https://github.com/react-boilerplate/react-boilerplate"
             target="_blank"
           >
             react-boilerplate
           </a>
           <a
-            class="A-br8h0y-0 IssueLink-uyzonb-0 kUUUnc"
+            class="c5 c7"
             href="https://github.com/react-boilerplate/react-boilerplate/issues"
             target="_blank"
           >
             <svg
-              class="IssueIcon-s8m34y-0 jEBeEF"
+              class="c8"
               height="1em"
               width="0.875em"
             >
@@ -88,9 +450,7 @@ exports[`<ReposList /> should render the repositories if loading was successful 
                 d="M7 2.3c3.14 0 5.7 2.56 5.7 5.7S10.14 13.7 7 13.7 1.3 11.14 1.3 8s2.56-5.7 5.7-5.7m0-1.3C3.14 1 0 4.14 0 8s3.14 7 7 7 7-3.14 7-7S10.86 1 7 1z m1 3H6v5h2V4z m0 6H6v2h2V10z"
               />
             </svg>
-            <span>
-              20
-            </span>
+            20
           </a>
         </div>
       </div>
